@@ -1,0 +1,23 @@
+{%- comment -%}
+  Remembers how a visitor first arrived (landing page, referring site, UTM tags)
+  so the quote form can tell HubSpot where the enquiry came from.
+{%- endcomment -%}
+<script>
+  (function () {
+    try {
+      var key = 'ph_first_visit';
+      if (localStorage.getItem(key)) return;
+      var params = new URLSearchParams(window.location.search);
+      var ref = document.referrer || '';
+      if (ref.indexOf(window.location.hostname) !== -1) ref = '';
+      localStorage.setItem(key, JSON.stringify({
+        page: window.location.pathname,
+        referrer: ref,
+        utm_source: params.get('utm_source') || '',
+        utm_medium: params.get('utm_medium') || '',
+        utm_campaign: params.get('utm_campaign') || '',
+        date: new Date().toISOString().slice(0, 10)
+      }));
+    } catch (e) {}
+  })();
+</script>

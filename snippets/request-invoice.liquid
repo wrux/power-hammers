@@ -11,7 +11,7 @@
     Prefer to talk? Call <a href="tel:+16822229269">(682) 222-9269</a>.
   </p>
 
-  <form id="invoiceForm" class="request-invoice-form">
+  <form id="invoiceForm" class="request-invoice-form" style="position: relative;">
     <input type="hidden" name="product" value="{{ product.title }}" />
 
     <div class="request-invoice-field">
@@ -61,7 +61,7 @@
 
     <div class="request-invoice-field">
       <label class="request-invoice-field__label" for="invoice-phone">
-        Phone Number
+        Phone number (optional, so we can call you back)
       </label>
       <div class="field">
         <input
@@ -69,9 +69,13 @@
           type="text"
           name="phone"
           id="invoice-phone"
-          required
         />
       </div>
+    </div>
+
+    <div aria-hidden="true" style="position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden;">
+      <label for="invoice-website">Leave this field empty</label>
+      <input type="text" name="website" id="invoice-website" tabindex="-1" autocomplete="off" />
     </div>
 
     <button
@@ -110,6 +114,54 @@
 
 <script>
   const form = document.getElementById("invoiceForm");
+  const formLoadedAt = Date.now();
+
+  // Works out where this visitor first came from, using what
+  // snippets/ph-first-visit.liquid saved on their first page view.
+  function phVisitSource() {
+    let visit = {};
+    try {
+      visit = JSON.parse(localStorage.getItem("ph_first_visit") || "{}");
+    } catch (e) {}
+
+    let host = "";
+    try {
+      host = visit.referrer ? new URL(visit.referrer).hostname.replace(/^www\./, "") : "";
+    } catch (e) {}
+
+    const source = (visit.utm_source || "").toLowerCase();
+    const medium = (visit.utm_medium || "").toLowerCase();
+    let channel;
+
+    if (/paid|cpc|ppc/.test(medium)) {
+      channel = "Paid: " + (visit.utm_source || "unknown");
+    } else if (/chatgpt|openai|perplexity|claude|gemini|copilot/.test(host + " " + source)) {
+      channel = "AI assistant: " + (host || visit.utm_source);
+    } else if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|search\.brave|yandex)\./.test(host)) {
+      channel = "Search: " + host;
+    } else if (
+      /(^|\.)(facebook|instagram|threads|youtube|pinterest|tiktok|twitter|x)\.(com|net)$/.test(host) ||
+      host === "t.co" ||
+      /^(fb|ig|facebook|instagram)$/.test(source)
+    ) {
+      channel = "Social: " + (host || visit.utm_source);
+    } else if (host) {
+      channel = "Referral: " + host;
+    } else if (visit.page) {
+      channel = "Direct";
+    } else {
+      channel = "Unknown";
+    }
+
+    let landing = "";
+    if (visit.page) {
+      landing = visit.page;
+      if (visit.date) landing += " (first visit " + visit.date + ")";
+      if (visit.utm_campaign) landing += " campaign " + visit.utm_campaign;
+    }
+
+    return { channel: channel, landing: landing };
+  }
 
   if (form) {
     form.addEventListener("submit", async function (e) {
@@ -119,11 +171,23 @@
       const spinner = document.getElementById("loadingSpinner");
       const formMessage = document.getElementById("formMessage");
 
+      // Spam trap: bots fill the hidden field or submit instantly.
+      // They get the normal thank-you message, but nothing is sent.
+      const trap = document.getElementById("invoice-website").value;
+      if (trap || Date.now() - formLoadedAt < 3000) {
+        formMessage.textContent = "Thanks! Your request has been submitted.";
+        formMessage.className = "request-invoice-message request-invoice-message--success";
+        form.reset();
+        return;
+      }
+
       // Show loading state
       submitBtn.disabled = true;
       spinner.classList.remove("hidden");
       formMessage.textContent = "";
       formMessage.className = "request-invoice-message";
+
+      const visitSource = phVisitSource();
 
       // Gather form data in HubSpot expected format
       const formData = new FormData();
@@ -140,7 +204,16 @@
         document.getElementById("invoice-lastname").value
       );
       formData.append("email", document.getElementById("invoice-email").value);
-      formData.append("phone", document.getElementById("invoice-phone").value);
+      const phoneVal = document.getElementById("invoice-phone").value.trim();
+      if (phoneVal) formData.append("phone", phoneVal);
+      formData.append("website_source", visitSource.channel);
+      if (visitSource.landing) {
+        formData.append("website_landing_page", visitSource.landing);
+      }
+      formData.append(
+        "hs_context",
+        JSON.stringify({ pageUrl: window.location.href, pageName: document.title })
+      );
 
       try {
         const response = await fetch(
@@ -160,7 +233,7 @@
         }
       } catch (error) {
         formMessage.textContent =
-          "Oops! Something went wrong. Please try again.";
+          "Sorry, that didn't go through. Please try again, or call us on (682) 222-9269.";
         formMessage.classList.add("request-invoice-message--error");
       } finally {
         // Reset loading state
