@@ -74,6 +74,21 @@
       </div>
     </div>
 
+    <div class="request-invoice-field">
+      <label class="request-invoice-field__label" for="invoice-note">
+        Anything else? (optional, such as colour, dies or a question)
+      </label>
+      <div class="field">
+        <textarea
+          class="field__input request-invoice-field__input request-invoice-field__textarea"
+          name="note"
+          id="invoice-note"
+          rows="3"
+          maxlength="1000"
+        ></textarea>
+      </div>
+    </div>
+
     <div aria-hidden="true" style="position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden;">
       <label for="invoice-website">Leave this field empty</label>
       <input type="text" name="website" id="invoice-website" tabindex="-1" autocomplete="off" />
@@ -208,6 +223,9 @@
       if (zipVal) formData.append("zip", zipVal);
       const phoneVal = document.getElementById("invoice-phone").value.trim();
       if (phoneVal) formData.append("phone", phoneVal);
+      // Kept apart from the HubSpot "Message" field, which holds our own notes.
+      const noteVal = document.getElementById("invoice-note").value.trim();
+      if (noteVal) formData.append("website_message", noteVal);
       formData.append("website_source", visitSource.channel);
       if (visitSource.landing) {
         formData.append("website_landing_page", visitSource.landing);
