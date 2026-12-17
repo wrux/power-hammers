@@ -3711,3 +3711,16 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 { letter-spacing: 0; }
 .announcement-bar__message { font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0.02rem; }
 /* Product names under photos: the slab font reads small at the theme's default size */
 .card__heading.h5 { font-size: 1.7rem; line-height: 1.25; }
+
+/* Smaller H logo and tighter black header on phones (17 Dec 2026) */
+@media screen and (max-width: 749px) {
+  .header__heading-logo-wrapper,
+  .header__heading-logo {
+    width: 40px !important;
+    height: auto !important;
+  }
+  .header-wrapper .header {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
