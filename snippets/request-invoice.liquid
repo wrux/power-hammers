@@ -15,30 +15,16 @@
     <input type="hidden" name="product" value="{{ product.title }}" />
 
     <div class="request-invoice-field">
-      <label class="request-invoice-field__label" for="invoice-firstname">
-        First Name
+      <label class="request-invoice-field__label" for="invoice-name">
+        Name
       </label>
       <div class="field">
         <input
           class="field__input request-invoice-field__input"
           type="text"
-          name="firstname"
-          id="invoice-firstname"
-          required
-        />
-      </div>
-    </div>
-
-    <div class="request-invoice-field">
-      <label class="request-invoice-field__label" for="invoice-lastname">
-        Last Name
-      </label>
-      <div class="field">
-        <input
-          class="field__input request-invoice-field__input"
-          type="text"
-          name="lastname"
-          id="invoice-lastname"
+          name="name"
+          id="invoice-name"
+          autocomplete="name"
           required
         />
       </div>
@@ -55,6 +41,21 @@
           name="email"
           id="invoice-email"
           required
+        />
+      </div>
+    </div>
+
+    <div class="request-invoice-field">
+      <label class="request-invoice-field__label" for="invoice-zip">
+        Zip code (optional, so we can price delivery)
+      </label>
+      <div class="field">
+        <input
+          class="field__input request-invoice-field__input"
+          type="text"
+          name="zip"
+          id="invoice-zip"
+          autocomplete="postal-code"
         />
       </div>
     </div>
@@ -195,15 +196,16 @@
         "product",
         document.querySelector('input[name="product"]').value
       );
-      formData.append(
-        "firstname",
-        document.getElementById("invoice-firstname").value
-      );
-      formData.append(
-        "lastname",
-        document.getElementById("invoice-lastname").value
-      );
+      // One Name box: the first word goes to HubSpot as the first name,
+      // anything after it as the last name.
+      const nameParts = document.getElementById("invoice-name").value.trim().split(/\s+/);
+      formData.append("firstname", nameParts[0]);
+      if (nameParts.length > 1) {
+        formData.append("lastname", nameParts.slice(1).join(" "));
+      }
       formData.append("email", document.getElementById("invoice-email").value);
+      const zipVal = document.getElementById("invoice-zip").value.trim();
+      if (zipVal) formData.append("zip", zipVal);
       const phoneVal = document.getElementById("invoice-phone").value.trim();
       if (phoneVal) formData.append("phone", phoneVal);
       formData.append("website_source", visitSource.channel);

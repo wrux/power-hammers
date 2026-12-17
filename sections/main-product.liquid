@@ -533,7 +533,7 @@
                 -%}
                   {% endif %}
 
-              {% render 'request-invoice' %}
+              {% unless template.suffix == 'parts' %}{% render 'request-invoice' %}{% endunless %}
 
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
