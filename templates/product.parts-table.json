@@ -1,0 +1,229 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "parts-table",
+      "blocks": {
+        "part_3": {
+          "type": "extra_row",
+          "settings": {
+            "number": "3",
+            "name": "Bottom die",
+            "price_text": "Sold as a set",
+            "link_text": "View die set",
+            "link": "/products/sahinler-die-set"
+          }
+        },
+        "part_4": {
+          "type": "extra_row",
+          "settings": {
+            "number": "4",
+            "name": "Top die",
+            "price_text": "Sold as a set",
+            "link_text": "View die set",
+            "link": "/products/sahinler-die-set"
+          }
+        },
+        "part_5": {
+          "type": "extra_row",
+          "settings": {
+            "number": "5",
+            "name": "Front piston",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_10": {
+          "type": "extra_row",
+          "settings": {
+            "number": "10",
+            "name": "Front cylinder",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_34": {
+          "type": "extra_row",
+          "settings": {
+            "number": "34",
+            "name": "Back cylinder",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_35": {
+          "type": "extra_row",
+          "settings": {
+            "number": "35",
+            "name": "Back piston",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_41": {
+          "type": "extra_row",
+          "settings": {
+            "number": "41",
+            "name": "Flywheel",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_42": {
+          "type": "extra_row",
+          "settings": {
+            "number": "42",
+            "name": "Motor belt",
+            "price_text": "Standard size",
+            "link_text": "Ask us",
+            "link": "/pages/contact"
+          }
+        },
+        "part_43": {
+          "type": "extra_row",
+          "settings": {
+            "number": "43",
+            "name": "Motor",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_45": {
+          "type": "extra_row",
+          "settings": {
+            "number": "45",
+            "name": "Anvil",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_50": {
+          "type": "extra_row",
+          "settings": {
+            "number": "50",
+            "name": "Electric box",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_58": {
+          "type": "extra_row",
+          "settings": {
+            "number": "58",
+            "name": "Belt tensioner",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_59": {
+          "type": "extra_row",
+          "settings": {
+            "number": "59",
+            "name": "1306 ball bearing",
+            "price_text": "Standard size",
+            "link_text": "Ask us",
+            "link": "/pages/contact"
+          }
+        },
+        "part_60": {
+          "type": "extra_row",
+          "settings": {
+            "number": "60",
+            "name": "30210 conical bearing",
+            "price_text": "Standard size",
+            "link_text": "Ask us",
+            "link": "/pages/contact"
+          }
+        },
+        "part_61": {
+          "type": "extra_row",
+          "settings": {
+            "number": "61",
+            "name": "30308 conical bearing",
+            "price_text": "Standard size",
+            "link_text": "Ask us",
+            "link": "/pages/contact"
+          }
+        },
+        "part_62": {
+          "type": "extra_row",
+          "settings": {
+            "number": "62",
+            "name": "6004 ball bearing",
+            "price_text": "Standard size",
+            "link_text": "Ask us",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "part_3",
+        "part_4",
+        "part_5",
+        "part_10",
+        "part_34",
+        "part_35",
+        "part_41",
+        "part_42",
+        "part_43",
+        "part_45",
+        "part_50",
+        "part_58",
+        "part_59",
+        "part_60",
+        "part_61",
+        "part_62"
+      ],
+      "settings": {
+        "intro": "<p>Factory spare parts for the Sahinler SM50 and SM60. Find the number on the diagram, then add the part from the list below. Every part is sold singly.</p>",
+        "diagram_alt": "Numbered parts diagram for the Sahinler SM50 and SM60 power hammers",
+        "diagram_caption": "Tap the diagram to open it full size.",
+        "model_label": "Which hammer do you have?",
+        "model_error": "Choose your hammer first, then add the part.",
+        "help": "<h3>Heavy parts</h3><p>We quote heavy parts with freight to your address. Call (682) 222-9269 or email sales@powerhammers.com.</p><h3>Belts and bearings</h3><p>These are standard sizes that a local supplier can usually match faster. Ask us if you can't find one.</p><h3>Delivery</h3><p>Parts are ordered from the factory in Turkey. Delivery is added at checkout for US addresses. If your hammer is stopped, call us first and we will find the fastest way to get the part to you.</p><h3>Not sure it fits?</h3><p>Older hammers can differ. Send us your model, serial number and a photo before you order.</p>",
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h1",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-2",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_rating": false,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products"
+  ]
+}
