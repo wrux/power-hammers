@@ -192,6 +192,7 @@
         "part_62"
       ],
       "settings": {
+        "diagram": "shopify://shop_images/Sahinler-SM50-SM60-parts-diagram-v2.png",
         "intro": "<p>Factory spare parts for the Sahinler SM50 and SM60. Find the number on the diagram, then add the part from the list below. Every part is sold singly.</p>",
         "diagram_alt": "Numbered parts diagram for the Sahinler SM50 and SM60 power hammers",
         "diagram_caption": "Tap the diagram to open it full size.",
