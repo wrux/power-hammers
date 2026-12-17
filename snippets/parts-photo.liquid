@@ -1,0 +1,12 @@
+{%- comment -%}
+  Small photo beside a part name on the parts table page. Opens full size when tapped.
+  Accepts: blocks, number
+{%- endcomment -%}
+{%- for block in blocks -%}
+  {%- if block.type == 'photo' and block.settings.number == number and block.settings.image != blank -%}
+    <a class="parts__photo" href="{{ block.settings.image | image_url: width: 1500 }}" target="_blank" rel="noopener" data-photo data-caption="{{ block.settings.caption | escape }}" aria-label="See photo: {{ block.settings.caption | escape }}" {{ block.shopify_attributes }}>
+      {{ block.settings.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 56, height: 56, sizes: '56px', widths: '56, 112, 168' }}
+    </a>
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

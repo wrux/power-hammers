@@ -171,6 +171,30 @@
             "link_text": "Ask us",
             "link": "/pages/contact"
           }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "number": "2",
+            "image": "shopify://shop_images/Sahinler_SM50_die_keys.jpg",
+            "caption": "Die keys, parts 2 and 6 (SM50 keys shown)"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "number": "3",
+            "image": "shopify://shop_images/Sahinler_flat_die_set.jpg",
+            "caption": "Top and bottom flat dies, parts 3 and 4"
+          }
+        },
+        "photo_9": {
+          "type": "photo",
+          "settings": {
+            "number": "9",
+            "image": "shopify://shop_images/Sahinler_SM50_bronze_ram_guide_keys.jpg",
+            "caption": "Bronze ram guide keys, part 9 (SM50 keys shown)"
+          }
         }
       },
       "block_order": [
@@ -189,7 +213,10 @@
         "part_59",
         "part_60",
         "part_61",
-        "part_62"
+        "part_62",
+        "photo_2",
+        "photo_3",
+        "photo_9"
       ],
       "settings": {
         "diagram": "shopify://shop_images/Sahinler-SM50-SM60-parts-diagram-v2.png",

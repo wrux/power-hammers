@@ -34,6 +34,16 @@
   .parts__buy .product-form__error-message-wrapper { margin: .6rem 0 0; text-align: right; font-size: 1.4rem; color: #b00020; }
   .parts__buy .product-form__error-message-wrapper[hidden] { display: none; }
   .parts__help { max-width: 72rem; margin-top: 4rem; }
+  .parts__name { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.4rem; }
+  .parts__photo { display: block; flex: none; width: 5.6rem; height: 5.6rem; border: .1rem solid rgba(var(--color-foreground), .25); cursor: zoom-in; }
+  .parts__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .parts__photo:focus-visible { outline: .3rem solid rgba(var(--color-foreground), .6); outline-offset: .3rem; }
+  .parts__dialog { max-width: min(92vw, 80rem); padding: 1.6rem; border: 0; background: #fff; color: #121212; }
+  .parts__dialog::backdrop { background: rgba(0, 0, 0, .7); }
+  .parts__dialog img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; margin: 0 auto; }
+  .parts__dialog-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; margin-top: 1.2rem; font-size: 1.6rem; }
+  .parts__dialog-foot p { margin: 0; }
+  .parts__dialog button { min-width: 8rem; min-height: 4.4rem; border: .1rem solid #121212; background: #fff; color: #121212; font: inherit; cursor: pointer; }
   @media screen and (max-width: 749px) {
     .parts__diagram { margin: 2.4rem 0 3.2rem; }
     .parts__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -65,6 +75,9 @@
     endif
   endfor
   for block in section.blocks
+    if block.type != 'extra_row'
+      continue
+    endif
     assign padded = block.settings.number | prepend: '000' | slice: -3, 3
     assign keys = keys | append: padded | append: '|x|' | append: forloop.index0 | append: ','
   endfor
@@ -137,7 +150,7 @@
             -%}
             <tr id="part-{{ number | handleize }}">
               <td class="parts__num">{{ number }}</td>
-              <th scope="row">{{ name | escape }}</th>
+              <th scope="row"><div class="parts__name"><span>{{ name | escape }}</span>{%- render 'parts-photo', blocks: section.blocks, number: number -%}</div></th>
               <td class="parts__price" data-price>{% if high > low %}From {% endif %}{{ low | money }}</td>
               <td class="parts__buy">
                 <product-form data-hide-errors="false">
@@ -158,7 +171,7 @@
             {%- assign row = section.blocks[index] -%}
             <tr id="part-{{ row.settings.number | handleize }}" {{ row.shopify_attributes }}>
               <td class="parts__num">{{ row.settings.number | escape }}</td>
-              <th scope="row">{{ row.settings.name | escape }}</th>
+              <th scope="row"><div class="parts__name"><span>{{ row.settings.name | escape }}</span>{%- render 'parts-photo', blocks: section.blocks, number: row.settings.number -%}</div></th>
               <td class="parts__price">{{ row.settings.price_text | escape }}</td>
               <td class="parts__buy">
                 {%- if row.settings.link != blank and row.settings.link_text != blank -%}
@@ -174,6 +187,13 @@
     {%- if section.settings.help != blank -%}
       <div class="parts__help rte">{{ section.settings.help }}</div>
     {%- endif -%}
+    <dialog class="parts__dialog" data-photo-dialog aria-label="Part photo">
+      <img src="data:," alt="">
+      <form method="dialog" class="parts__dialog-foot">
+        <p></p>
+        <button type="submit">Close</button>
+      </form>
+    </dialog>
   </parts-table>
 </div>
 
@@ -187,11 +207,23 @@
         this.addEventListener('change', (event) => {
           if (event.target.type === 'radio') this.setModel(event.target.value);
         });
+        this.addEventListener('click', (event) => {
+          const dialog = this.querySelector('[data-photo-dialog]');
+          if (event.target === dialog) dialog.close();
+          const photo = event.target.closest('[data-photo]');
+          if (!photo || !dialog.showModal || event.metaKey || event.ctrlKey) return;
+          event.preventDefault();
+          const image = dialog.querySelector('img');
+          image.src = photo.href;
+          image.alt = photo.dataset.caption;
+          dialog.querySelector('p').textContent = photo.dataset.caption;
+          dialog.showModal();
+        });
         // Runs before the theme's own add-to-cart code, so no part is added until a model is chosen.
         this.addEventListener('submit', (event) => {
           const quantity = event.target.querySelector('[name="quantity"]');
           if (quantity && !(parseInt(quantity.value, 10) >= 1)) quantity.value = 1;
-          if (this.querySelector('input[type="radio"]:checked')) return;
+          if (event.target.matches('[method="dialog"]') || this.querySelector('input[type="radio"]:checked')) return;
           event.preventDefault();
           event.stopPropagation();
           this.querySelector('[data-model-error]').hidden = false;
@@ -243,6 +275,15 @@
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 64 }
   ],
   "blocks": [
+    {
+      "type": "photo",
+      "name": "Part photo",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number on diagram" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    },
     {
       "type": "extra_row",
       "name": "Extra row",
