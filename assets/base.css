@@ -3709,3 +3709,5 @@ details-disclosure > details {
 /* Slab headings (homepage redesign, Dec 2026) */
 h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 { letter-spacing: 0; }
 .announcement-bar__message { font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0.02rem; }
+/* Product names under photos: the slab font reads small at the theme's default size */
+.card__heading.h5 { font-size: 1.7rem; line-height: 1.25; }

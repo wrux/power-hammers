@@ -39,7 +39,7 @@
         "text_m79wGQ": {
           "type": "text",
           "settings": {
-            "text": "<p>PowerHammers is proud to serve customers worldwide. With dedicated teams in both the USA and UK, we're here to support blacksmiths, metalworkers, and artisans across the globe. Visits by appointment only.</p>"
+            "text": "<p>We're in Fort Worth, Texas, and Bicester, Oxfordshire. Visits by appointment only.</p>"
           }
         }
       },
@@ -112,14 +112,14 @@
         "heading_JQb3GE": {
           "type": "heading",
           "settings": {
-            "heading": "<strong>Feel free to email or call</strong>",
+            "heading": "Rather talk?",
             "heading_size": "h1"
           }
         },
         "text_pVcWC3": {
           "type": "text",
           "settings": {
-            "text": "<h4>Alternatively you can reach out to us by email or phone for personalised assistance.</h4>"
+            "text": "<p>Call or email.</p>"
           }
         },
         "button_R9X4rd": {
@@ -129,7 +129,7 @@
             "button_link": "mailto:sales@powerhammers.com",
             "button_style_secondary": false,
             "button_label_2": "(682) 222-9269",
-            "button_link_2": "tel:+1(682) 222-9269",
+            "button_link_2": "tel:+16822229269",
             "button_style_secondary_2": false
           }
         }
@@ -142,7 +142,7 @@
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
-        "color_scheme": "scheme-5",
+        "color_scheme": "scheme-4",
         "full_width": true,
         "padding_top": 64,
         "padding_bottom": 72
