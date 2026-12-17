@@ -1,0 +1,82 @@
+{{ 'ph-home.css' | asset_url | stylesheet_tag }}
+<div class="ph ph-sizes color-{{ section.settings.color_scheme }}">
+  <div class="ph__in">
+    <div class="ph-size__top">
+      <h2 class="ph__h" id="ph-size-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <p class="ph__lead">{{ section.settings.intro | escape }}</p>
+    </div>
+    <table class="ph-size" aria-labelledby="ph-size-{{ section.id }}">
+      <colgroup><col style="width:23%"><col style="width:35%"><col style="width:24%"><col style="width:18%"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col">{{ section.settings.col_ram | escape }}</th>
+          <th scope="col">{{ section.settings.col_model | escape }}</th>
+          <th scope="col">{{ section.settings.col_bar | escape }}</th>
+          <th scope="col">{{ section.settings.col_price | escape }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          {%- if p == blank -%}{%- continue -%}{%- endif -%}
+          <tr {{ block.shopify_attributes }}>
+            <td><div class="ph-size__ram">{{ block.settings.ram | escape }}<span>lb</span></div></td>
+            <th scope="row">
+              <div class="ph-size__model">
+                <a href="{{ p.url }}">{{ p.title | split: '|' | first | strip | escape }}</a>
+                {%- if block.settings.note != blank -%}<span class="ph__muted">{{ block.settings.note | escape }}</span>{%- endif -%}
+                {%- if block.settings.power != blank -%}<span class="ph__muted">{{ block.settings.power | escape }}</span>{%- endif -%}
+              </div>
+            </th>
+            <td>
+              <div class="ph-size__bar">
+                <span class="ph-size__dot" aria-hidden="true"><i style="--mm:{{ block.settings.bar_mm }}"></i></span>
+                <span>{{ block.settings.bar | escape }}</span>
+              </div>
+            </td>
+            <td><div class="ph-size__price">{% render 'ph-price', product: p %}</div></td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    <div class="ph-size__foot">
+      <div class="ph__lead">{{ section.settings.foot }}</div>
+      {%- if section.settings.button_label != blank -%}
+        <a class="ph__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "PH size guide",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Which size suits your work?" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "col_ram", "label": "Column 1", "default": "Ram weight" },
+    { "type": "text", "id": "col_model", "label": "Column 2", "default": "Model" },
+    { "type": "text", "id": "col_bar", "label": "Column 3", "default": "Best for bar up to" },
+    { "type": "text", "id": "col_price", "label": "Column 4", "default": "Price" },
+    { "type": "richtext", "id": "foot", "label": "Text under the table" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "See all the hammers" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "hammer",
+      "name": "Hammer",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Hammer", "info": "The name, link and price come from the product." },
+        { "type": "text", "id": "ram", "label": "Ram weight in lb" },
+        { "type": "text", "id": "note", "label": "Small note" },
+        { "type": "text", "id": "power", "label": "Power" },
+        { "type": "text", "id": "bar", "label": "Round bar size" },
+        { "type": "range", "id": "bar_mm", "label": "Circle size", "min": 20, "max": 120, "step": 1, "unit": "mm", "default": 35 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "PH size guide" }]
+}
+{% endschema %}

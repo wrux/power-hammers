@@ -1,0 +1,29 @@
+{{ 'ph-home.css' | asset_url | stylesheet_tag }}
+<div class="ph ph-read color-{{ section.settings.color_scheme }}">
+  <div class="ph__in">
+    <h2 class="ph__h">{{ section.settings.heading | escape }}</h2>
+    <ul role="list">
+      {%- for block in section.blocks -%}
+        {%- assign a = block.settings.article -%}
+        {%- if a != blank -%}<li {{ block.shopify_attributes }}><a href="{{ a.url }}">{{ a.title | escape }}</a></li>{%- endif -%}
+      {%- endfor -%}
+      {%- if section.settings.blog != blank -%}
+        <li><a class="ph-read__all" href="{{ section.settings.blog.url }}">{{ section.settings.all_label | escape }}</a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "PH reading list",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Good to read before you buy" },
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "text", "id": "all_label", "label": "Link to all articles", "default": "All articles" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [ { "type": "article", "name": "Article", "settings": [ { "type": "article", "id": "article", "label": "Article" } ] } ],
+  "presets": [{ "name": "PH reading list" }]
+}
+{% endschema %}

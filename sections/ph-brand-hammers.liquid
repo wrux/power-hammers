@@ -1,0 +1,78 @@
+{%- capture ph_show -%}{%- render 'ph-show-to', show_to: section.settings.show_to -%}{%- endcapture -%}
+{%- assign ph_show = ph_show | strip -%}
+{%- if ph_show == 'yes' -%}
+{{ 'ph-home.css' | asset_url | stylesheet_tag }}
+<div class="ph ph-brands color-{{ section.settings.color_scheme }}">
+  <div class="ph__in">
+    <h2 class="ph__h">{{ section.settings.heading | escape }}</h2>
+    <div class="ph-brands__grid">
+      {%- for block in section.blocks -%}
+        {%- assign photo = block.settings.image | default: block.settings.photo_product.featured_image -%}
+        {%- assign crop = 'object-position: 50% ' | append: block.settings.photo_y | append: '%' -%}
+        <div class="ph-brands__one" {{ block.shopify_attributes }}>
+          {%- if photo != blank -%}
+            {{ photo | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 1000px) 560px, 100vw', widths: '450, 700, 900, 1400', alt: block.settings.image_alt, style: crop }}
+          {%- endif -%}
+          <div class="ph-brands__name">
+            <h3 class="ph__h3">{{ block.settings.name | escape }}</h3>
+            {%- if block.settings.seen != blank -%}
+              {%- if block.settings.seen_link != blank -%}<a href="{{ block.settings.seen_link }}">{{ block.settings.seen | escape }}</a>{%- else -%}<span>{{ block.settings.seen | escape }}</span>{%- endif -%}
+            {%- endif -%}
+          </div>
+          <div>
+            {%- for i in (1..4) -%}
+              {%- assign pk = 'hammer_' | append: i -%}
+              {%- assign rk = 'ram_' | append: i -%}
+              {%- assign p = block.settings[pk] -%}
+              {%- if p != blank -%}
+                <a class="ph-brands__row" href="{{ p.url }}"><span><b>{{ p.title | remove_first: p.vendor | strip | escape }}</b>{% if block.settings[rk] != blank %}, {{ block.settings[rk] | escape }}{% endif %}</span><span class="ph-brands__price">{% render 'ph-price', product: p %}</span></a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.button_label != blank -%}
+      <div class="ph-brands__foot"><a class="ph__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a></div>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "PH brand hammers",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "show_to", "label": "Show to", "default": "all", "options": [ { "value": "all", "label": "Everyone" }, { "value": "uk", "label": "UK visitors only" }, { "value": "not_uk", "label": "Everyone except the UK" } ] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Turkish-built hammers" },
+    { "type": "text", "id": "button_label", "label": "Button" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Brand name" },
+        { "type": "text", "id": "seen", "label": "As seen at", "info": "Only fill this in once they have said yes." },
+        { "type": "url", "id": "seen_link", "label": "As seen at link" },
+        { "type": "product", "id": "photo_product", "label": "Use the photo from" },
+        { "type": "image_picker", "id": "image", "label": "Or a different photo" },
+        { "type": "text", "id": "image_alt", "label": "Photo description" },
+        { "type": "range", "id": "photo_y", "label": "Photo crop, top to bottom", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "header", "content": "Hammers", "info": "Names, links and prices come from the products." },
+        { "type": "product", "id": "hammer_1", "label": "Hammer 1" },
+        { "type": "text", "id": "ram_1", "label": "Hammer 1 note" },
+        { "type": "product", "id": "hammer_2", "label": "Hammer 2" },
+        { "type": "text", "id": "ram_2", "label": "Hammer 2 note" },
+        { "type": "product", "id": "hammer_3", "label": "Hammer 3" },
+        { "type": "text", "id": "ram_3", "label": "Hammer 3 note" },
+        { "type": "product", "id": "hammer_4", "label": "Hammer 4" },
+        { "type": "text", "id": "ram_4", "label": "Hammer 4 note" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "PH brand hammers" }]
+}
+{% endschema %}

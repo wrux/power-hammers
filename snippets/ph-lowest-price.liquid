@@ -1,0 +1,21 @@
+{%- comment -%}
+  Prints the lowest price in a collection, or nothing if there isn't one to show.
+  Accepts: collection {Object}
+{%- endcomment -%}
+{%- liquid
+  assign ph_low = 0
+  for p in collection.products
+    if p.price_min == 0
+      continue
+    endif
+    if localization.country.iso_code == 'GB' and p.vendor == 'Anyang ST'
+      continue
+    endif
+    if ph_low == 0 or p.price_min < ph_low
+      assign ph_low = p.price_min
+    endif
+  endfor
+  if ph_low > 0
+    echo ph_low | money_without_trailing_zeros
+  endif
+-%}

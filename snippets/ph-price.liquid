@@ -1,0 +1,23 @@
+{%- comment -%}
+  Short price for the homepage sections, using the same rules as price.liquid:
+  Anyang ST prices are hidden from UK visitors, zero prices are "on enquiry".
+  Accepts: product {Object}
+{%- endcomment -%}
+{%- liquid
+  assign ph_enquiry = false
+  if localization.country.iso_code == 'GB' and product.vendor == 'Anyang ST'
+    assign ph_enquiry = true
+  endif
+  if product.price_max == 0
+    assign ph_enquiry = true
+  endif
+  assign ph_from = false
+  if product.price_varies or product.metafields.custom.disable_buy == true
+    assign ph_from = true
+  endif
+-%}
+{%- if ph_enquiry -%}
+  <span class="ph-enquiry">On enquiry</span>
+{%- else -%}
+  {%- if ph_from -%}<span class="ph-from">From </span>{%- endif -%}{{ product.price_min | money_without_trailing_zeros }}
+{%- endif -%}

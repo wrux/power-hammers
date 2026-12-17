@@ -17,13 +17,13 @@
         "brand_information_7VJTAM": {
           "type": "brand_information",
           "settings": {
-            "show_social": true
+            "show_social": false
           }
         },
         "footer-0": {
           "type": "link_list",
           "settings": {
-            "heading": "Navigation",
+            "heading": "Help",
             "menu": "footer"
           }
         },

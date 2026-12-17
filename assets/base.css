@@ -3706,3 +3706,6 @@ details-disclosure > details {
 .product .product__info-wrapper .product__tax {
   display: none !important;
 }
+/* Slab headings (homepage redesign, Dec 2026) */
+h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 { letter-spacing: 0; }
+.announcement-bar__message { font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0.02rem; }

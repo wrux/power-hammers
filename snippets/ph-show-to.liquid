@@ -1,0 +1,10 @@
+{%- liquid
+  assign ph_show = 'yes'
+  if show_to == 'uk' and localization.country.iso_code != 'GB'
+    assign ph_show = 'no'
+  endif
+  if show_to == 'not_uk' and localization.country.iso_code == 'GB'
+    assign ph_show = 'no'
+  endif
+  echo ph_show
+-%}

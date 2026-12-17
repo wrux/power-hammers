@@ -1,0 +1,25 @@
+{{ 'ph-home.css' | asset_url | stylesheet_tag }}
+<div class="ph ph-band color-{{ section.settings.color_scheme }}{% if section.settings.grey %} ph--grey{% endif %}">
+  <div class="ph__in">
+    <div class="ph-band__text">
+      <h2 class="ph__h">{{ section.settings.heading | escape }}</h2>
+      <p class="ph__lead">{{ section.settings.text | escape }}</p>
+    </div>
+    <a class="ph__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "PH message band",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Get in touch" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "grey", "label": "Grey background", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "PH message band" }]
+}
+{% endschema %}
