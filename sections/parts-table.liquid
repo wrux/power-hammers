@@ -63,6 +63,8 @@
   .parts__dialog.is-wide img { max-height: 84vh; }
   .parts__full { cursor: zoom-in; }
   .parts__dialog img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; margin: 0 auto; }
+  .parts__dialog-map { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+  .parts__dialog .parts__spot { display: block; width: 2.8%; }
   .parts__dialog-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; margin-top: 1.2rem; font-size: 1.6rem; }
   .parts__dialog-foot p { margin: 0; }
   .parts__dialog button { min-width: 8rem; min-height: 4.4rem; border: .1rem solid #000; background: #fff; color: #000; font: inherit; cursor: pointer; }
@@ -70,8 +72,9 @@
   .parts__back.is-shown { opacity: 1; visibility: visible; }
 
   @media screen and (min-width: 990px) {
-    .parts__layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4.8rem; align-items: start; }
-    .parts__diagram { position: sticky; top: calc(var(--header-height, 0px) + 2.4rem); margin: 0; }
+    .parts.page-width { max-width: 160rem; }
+    .parts__layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 4.8rem; align-items: start; }
+    .parts__diagram { position: sticky; top: calc(var(--header-height, 0px) + 2.4rem); margin: 0; max-width: max(64rem, calc((100vh - var(--header-height, 0px) - 6rem) * 1.13)); }
     .parts__back { display: none; }
   }
   @media screen and (min-width: 990px) and (hover: hover) {
@@ -171,7 +174,7 @@
       {%- if diagram != blank -%}
         <figure class="parts__diagram" id="PartsDiagram-{{ section.id }}" data-diagram>
           <div class="parts__map">
-            <a class="parts__full" href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-caption="{{ section.settings.diagram_alt | escape }}" aria-label="Open the numbered parts diagram full size">
+            <a class="parts__full" href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-alt="{{ section.settings.diagram_alt | escape }}" data-caption="{{ section.settings.diagram_caption_desktop | escape }}" aria-label="Open the numbered parts diagram full size">
               {{ diagram | image_url: width: 2400 | image_tag: widths: '600, 900, 1200, 1600, 2400', sizes: '(min-width: 990px) 640px, 95vw', loading: 'eager', alt: section.settings.diagram_alt }}
             </a>
             {%- for spot in spots -%}
@@ -183,7 +186,7 @@
           </div>
           <figcaption>
             <span class="parts__cap-mobile">{{ section.settings.diagram_caption | escape }}</span>
-            <span class="parts__cap-desktop">{{ section.settings.diagram_caption_desktop | escape }} <a href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-caption="{{ section.settings.diagram_alt | escape }}">{{ section.settings.full_size_text | escape }}</a></span>
+            <span class="parts__cap-desktop">{{ section.settings.diagram_caption_desktop | escape }} <a href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-alt="{{ section.settings.diagram_alt | escape }}" data-caption="{{ section.settings.diagram_caption_desktop | escape }}">{{ section.settings.full_size_text | escape }}</a></span>
           </figcaption>
         </figure>
       {%- endif -%}
@@ -290,7 +293,7 @@
       <a class="parts__back" href="#PartsDiagram-{{ section.id }}" data-back>{{ section.settings.back_text | escape }}</a>
     {%- endif -%}
     <dialog class="parts__dialog" data-photo-dialog aria-label="Part photo">
-      <img src="data:," alt="">
+      <div class="parts__dialog-map" data-dialog-map><img src="data:," alt=""></div>
       <form method="dialog" class="parts__dialog-foot">
         <p></p>
         <button type="submit">Close</button>
@@ -317,6 +320,7 @@
             const row = this.row(jump.dataset.spot || jump.dataset.jump);
             if (row) {
               event.preventDefault();
+              if (dialog.open) dialog.close();
               this.goTo(row);
             }
             return;
@@ -326,7 +330,10 @@
           event.preventDefault();
           const image = dialog.querySelector('img');
           image.src = photo.href;
-          image.alt = photo.dataset.caption;
+          image.alt = photo.dataset.alt || photo.dataset.caption;
+          const map = dialog.querySelector('[data-dialog-map]');
+          map.querySelectorAll('.parts__spot').forEach((spot) => spot.remove());
+          if (photo.hasAttribute('data-wide')) this.querySelectorAll('.parts__map .parts__spot').forEach((spot) => map.appendChild(spot.cloneNode(true)));
           dialog.classList.toggle('is-wide', photo.hasAttribute('data-wide'));
           dialog.querySelector('p').textContent = photo.dataset.caption;
           dialog.showModal();
