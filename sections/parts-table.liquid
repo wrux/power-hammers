@@ -25,7 +25,7 @@
   .parts__map { position: relative; border: .1rem solid rgba(var(--color-foreground), .15); background: #fff; }
   .parts__full { display: block; }
   .parts__map img { display: block; width: 100%; height: auto; }
-  .parts__spot { display: none; position: absolute; width: 2.6%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; }
+  .parts__spot { display: none; position: absolute; z-index: 2; width: 3.2%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; }
   .parts__spot:hover, .parts__spot.is-on, .parts__spot:focus-visible { background: rgba(0, 0, 0, .18); box-shadow: 0 0 0 .3rem #000; outline: 0; }
   .parts__diagram figcaption { margin-top: .8rem; font-size: 1.4rem; }
   .parts__diagram figcaption a { color: rgb(var(--color-foreground)); text-underline-offset: .3rem; }
@@ -64,7 +64,16 @@
   .parts__full { cursor: zoom-in; }
   .parts__dialog img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; margin: 0 auto; }
   .parts__dialog-map { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
-  .parts__dialog .parts__spot { display: block; width: 2.8%; }
+  .parts__dialog .parts__spot { display: block; width: 3.2%; }
+  .parts__leaders { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .parts__leaders g { opacity: 0; transition: opacity .15s; }
+  .parts__leaders g.is-on { opacity: 1; }
+  .parts__leaders polyline { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .parts__lead-halo { stroke: #fff; stroke-width: 7px; }
+  .parts__lead-line { stroke: #000; stroke-width: 3px; }
+  .parts__leaders circle { fill: rgba(0, 0, 0, .22); stroke: #000; stroke-width: 3px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
+  .parts__leaders g.is-on circle { animation: parts-pulse 1.2s ease-in-out infinite; }
+  @keyframes parts-pulse { 50% { transform: scale(1.5); } }
   .parts__dialog-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; margin-top: 1.2rem; font-size: 1.6rem; }
   .parts__dialog-foot p { margin: 0; }
   .parts__dialog button { min-width: 8rem; min-height: 4.4rem; border: .1rem solid #000; background: #fff; color: #000; font: inherit; cursor: pointer; }
@@ -74,7 +83,7 @@
   @media screen and (min-width: 990px) {
     .parts.page-width { max-width: 160rem; }
     .parts__layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 4.8rem; align-items: start; }
-    .parts__diagram { position: sticky; top: calc(var(--header-height, 0px) + 2.4rem); margin: 0; max-width: max(64rem, calc((100vh - var(--header-height, 0px) - 6rem) * 1.13)); }
+    .parts__diagram { position: sticky; top: calc(var(--header-height, 0px) + 2.4rem); margin: 0; max-width: max(64rem, calc((100vh - var(--header-height, 0px) - 6rem) * 1.146)); }
     .parts__back { display: none; }
   }
   @media screen and (min-width: 990px) and (hover: hover) {
@@ -84,6 +93,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .parts__table tr, .parts__back { transition: none; }
+    .parts__leaders g.is-on circle { animation: none; }
   }
 </style>
 
@@ -179,10 +189,22 @@
             </a>
             {%- for spot in spots -%}
               {%- assign s = spot | split: ':' -%}
-              {%- if s.size == 3 -%}
+              {%- if s.size >= 3 -%}
                 <a class="parts__spot" href="#part-{{ s[0] | handleize }}" data-spot="{{ s[0] | escape }}" style="left: {{ s[1] }}%; top: {{ s[2] }}%;" aria-label="Part {{ s[0] | escape }}"></a>
               {%- endif -%}
             {%- endfor -%}
+            {%- if diagram.width -%}
+              <svg class="parts__leaders" viewBox="0 0 {{ diagram.width }} {{ diagram.height }}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                {%- for spot in spots -%}
+                  {%- assign s = spot | split: ':' -%}
+                  {%- if s.size > 3 -%}
+                    {%- assign pts = s[3] | split: ';' -%}
+                    {%- assign tip = pts | last | split: ',' -%}
+                    <g data-lead="{{ s[0] | escape }}"><polyline class="parts__lead-halo" points="{{ s[3] | replace: ';', ' ' }}"/><polyline class="parts__lead-line" points="{{ s[3] | replace: ';', ' ' }}"/><circle cx="{{ tip[0] }}" cy="{{ tip[1] }}" r="38"/></g>
+                  {%- endif -%}
+                {%- endfor -%}
+              </svg>
+            {%- endif -%}
           </div>
           <figcaption>
             <span class="parts__cap-mobile">{{ section.settings.diagram_caption | escape }}</span>
@@ -332,8 +354,8 @@
           image.src = photo.href;
           image.alt = photo.dataset.alt || photo.dataset.caption;
           const map = dialog.querySelector('[data-dialog-map]');
-          map.querySelectorAll('.parts__spot').forEach((spot) => spot.remove());
-          if (photo.hasAttribute('data-wide')) this.querySelectorAll('.parts__map .parts__spot').forEach((spot) => map.appendChild(spot.cloneNode(true)));
+          map.querySelectorAll('.parts__spot, .parts__leaders').forEach((el) => el.remove());
+          if (photo.hasAttribute('data-wide')) this.querySelectorAll('.parts__map .parts__spot, .parts__map .parts__leaders').forEach((el) => map.appendChild(el.cloneNode(true)));
           dialog.classList.toggle('is-wide', photo.hasAttribute('data-wide'));
           dialog.querySelector('p').textContent = photo.dataset.caption;
           dialog.showModal();
@@ -344,7 +366,7 @@
           const spot = event.target.closest('[data-spot]');
           const number = row ? row.dataset.row : spot ? spot.dataset.spot : null;
           if (number === null) return;
-          this.querySelectorAll('[data-spot="' + CSS.escape(number) + '"]').forEach((el) => el.classList.toggle('is-on', on));
+          this.querySelectorAll('[data-spot="' + CSS.escape(number) + '"], [data-lead="' + CSS.escape(number) + '"]').forEach((el) => el.classList.toggle('is-on', on));
           const match = this.row(number);
           if (match) match.classList.toggle('is-on', on);
         };
