@@ -59,6 +59,9 @@
   .parts__photo:focus-visible { outline: .3rem solid rgba(var(--color-foreground), .6); outline-offset: .3rem; }
   .parts__dialog { max-width: min(92vw, 80rem); padding: 1.6rem; border: 0; background: #fff; color: #000; }
   .parts__dialog::backdrop { background: rgba(0, 0, 0, .7); }
+  .parts__dialog.is-wide { max-width: min(96vw, 140rem); }
+  .parts__dialog.is-wide img { max-height: 84vh; }
+  .parts__full { cursor: zoom-in; }
   .parts__dialog img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; margin: 0 auto; }
   .parts__dialog-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; margin-top: 1.2rem; font-size: 1.6rem; }
   .parts__dialog-foot p { margin: 0; }
@@ -73,7 +76,6 @@
   }
   @media screen and (min-width: 990px) and (hover: hover) {
     .parts__spot { display: block; }
-    .parts__full { pointer-events: none; }
     .parts__cap-mobile { display: none; }
     .parts__cap-desktop { display: block; }
   }
@@ -169,7 +171,7 @@
       {%- if diagram != blank -%}
         <figure class="parts__diagram" id="PartsDiagram-{{ section.id }}" data-diagram>
           <div class="parts__map">
-            <a class="parts__full" href="{{ diagram | image_url: width: 4000 }}" target="_blank" rel="noopener" aria-label="Open the numbered parts diagram full size in a new tab">
+            <a class="parts__full" href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-caption="{{ section.settings.diagram_alt | escape }}" aria-label="Open the numbered parts diagram full size">
               {{ diagram | image_url: width: 2400 | image_tag: widths: '600, 900, 1200, 1600, 2400', sizes: '(min-width: 990px) 640px, 95vw', loading: 'eager', alt: section.settings.diagram_alt }}
             </a>
             {%- for spot in spots -%}
@@ -181,7 +183,7 @@
           </div>
           <figcaption>
             <span class="parts__cap-mobile">{{ section.settings.diagram_caption | escape }}</span>
-            <span class="parts__cap-desktop">{{ section.settings.diagram_caption_desktop | escape }} <a href="{{ diagram | image_url: width: 4000 }}" target="_blank" rel="noopener">{{ section.settings.full_size_text | escape }}</a></span>
+            <span class="parts__cap-desktop">{{ section.settings.diagram_caption_desktop | escape }} <a href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-caption="{{ section.settings.diagram_alt | escape }}">{{ section.settings.full_size_text | escape }}</a></span>
           </figcaption>
         </figure>
       {%- endif -%}
@@ -325,6 +327,7 @@
           const image = dialog.querySelector('img');
           image.src = photo.href;
           image.alt = photo.dataset.caption;
+          dialog.classList.toggle('is-wide', photo.hasAttribute('data-wide'));
           dialog.querySelector('p').textContent = photo.dataset.caption;
           dialog.showModal();
         });
@@ -418,7 +421,7 @@
     { "type": "image_picker", "id": "diagram", "label": "Diagram", "info": "Leave empty to use the product's first image." },
     { "type": "text", "id": "diagram_alt", "label": "Diagram description", "default": "Numbered parts diagram" },
     { "type": "textarea", "id": "hotspots", "label": "Clickable numbers", "info": "One entry per circled number: number:left%:top%, measured on this diagram. Re-measure if the diagram changes." },
-    { "type": "text", "id": "diagram_caption", "label": "Diagram caption (phone)", "default": "Tap the diagram to open it full size." },
+    { "type": "text", "id": "diagram_caption", "label": "Diagram caption (phone)", "default": "Tap the diagram to see it bigger." },
     { "type": "text", "id": "diagram_caption_desktop", "label": "Diagram caption (computer)", "default": "Click a number to find the part." },
     { "type": "text", "id": "full_size_text", "label": "Full size link text", "default": "Open the diagram full size" },
     { "type": "text", "id": "back_text", "label": "Back to diagram button (phone)", "default": "Back to diagram" },
