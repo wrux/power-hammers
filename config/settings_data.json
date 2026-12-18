@@ -106,7 +106,7 @@
     "badge_position": "bottom left",
     "badge_corner_radius": 40,
     "sale_badge_color_scheme": "scheme-4",
-    "sold_out_badge_color_scheme": "scheme-3",
+    "sold_out_badge_color_scheme": "scheme-4",
     "brand_headline": "PowerHammers",
     "brand_description": "<p>(682) 222-9269<br/>Fort Worth, Texas</p>",
     "brand_image": "shopify://shop_images/icon-white_45a4e08d-7e12-485c-a5d8-524948af70d2.svg",

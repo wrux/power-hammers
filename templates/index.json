@@ -292,7 +292,7 @@
           "settings": {
             "collection": "spare-parts",
             "text": "Sahinler parts, sold singly. Say-Mak parts by quote.",
-            "image": "shopify://shop_images/Sahinler-SM50-SM60-parts-diagram-v2.png",
+            "image": "shopify://shop_images/Sahinler-SM50-SM60-parts-diagram-v3.png",
             "whole": true,
             "invert": true
           }
