@@ -87,6 +87,8 @@
   .parts__card-buy .product-form__error-message-wrapper[hidden] { display: none; }
   .parts__card-buy .parts__link a { color: inherit; }
   .parts__card-list { min-height: 4.4rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.5rem; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; }
+  .parts__dialog .parts__card-close, .parts__dialog .parts__card-list { min-width: 0; border: 0; background: none; }
+  .parts__dialog .parts__card-close { min-width: 4.4rem; }
   @media (hover: none) { .parts__tip { display: none; } }
   .parts__leaders { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   .parts__leaders g { opacity: 0; transition: opacity .15s; }
@@ -207,7 +209,7 @@
       {%- if diagram != blank -%}
         <figure class="parts__diagram" id="PartsDiagram-{{ section.id }}" data-diagram>
           <div class="parts__map">
-            <a class="parts__full" href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-alt="{{ section.settings.diagram_alt | escape }}" data-caption="{{ section.settings.diagram_caption_desktop | escape }}" aria-label="Open the numbered parts diagram full size">
+            <a class="parts__full" href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-alt="{{ section.settings.diagram_alt | escape }}" data-caption="{{ section.settings.dialog_caption | escape }}" aria-label="Open the numbered parts diagram full size">
               {{ diagram | image_url: width: 2400 | image_tag: widths: '600, 900, 1200, 1600, 2400', sizes: '(min-width: 990px) 640px, 95vw', loading: 'eager', alt: section.settings.diagram_alt }}
             </a>
             {%- for spot in spots -%}
@@ -231,7 +233,7 @@
           </div>
           <figcaption>
             <span class="parts__cap-mobile">{{ section.settings.diagram_caption | escape }}</span>
-            <span class="parts__cap-desktop">{{ section.settings.diagram_caption_desktop | escape }} <a href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-alt="{{ section.settings.diagram_alt | escape }}" data-caption="{{ section.settings.diagram_caption_desktop | escape }}">{{ section.settings.full_size_text | escape }}</a></span>
+            <span class="parts__cap-desktop">{{ section.settings.diagram_caption_desktop | escape }} <a href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-alt="{{ section.settings.diagram_alt | escape }}" data-caption="{{ section.settings.dialog_caption | escape }}">{{ section.settings.full_size_text | escape }}</a></span>
           </figcaption>
           <div class="parts__card" data-card aria-live="polite"></div>
         </figure>
@@ -640,6 +642,7 @@
     { "type": "text", "id": "full_size_text", "label": "Full size link text", "default": "Open the diagram full size" },
     { "type": "text", "id": "back_text", "label": "Back to diagram button (phone)", "default": "Back to diagram" },
     { "type": "text", "id": "card_list_text", "label": "Part card link to the list", "default": "Show in list" },
+    { "type": "text", "id": "dialog_caption", "label": "Caption in the enlarged view", "default": "Tap or click a number to see the part and its price." },
     { "type": "text", "id": "model_label", "label": "Model question", "default": "Which hammer do you have?" },
     { "type": "text", "id": "model_error", "label": "Message when no model is chosen", "default": "Choose your hammer first, then add the part." },
     { "type": "text", "id": "ask_heading", "label": "Ask-us list heading", "default": "Major parts – ask us" },
