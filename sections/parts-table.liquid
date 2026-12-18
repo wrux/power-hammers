@@ -60,11 +60,34 @@
   .parts__dialog { max-width: min(92vw, 80rem); padding: 1.6rem; border: 0; background: #fff; color: #000; }
   .parts__dialog::backdrop { background: rgba(0, 0, 0, .7); }
   .parts__dialog.is-wide { max-width: min(96vw, 140rem); }
-  .parts__dialog.is-wide img { max-height: 84vh; }
+  .parts__dialog.is-wide img { max-height: 64vh; }
   .parts__full { cursor: zoom-in; }
   .parts__dialog img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; margin: 0 auto; }
   .parts__dialog-map { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
   .parts__dialog .parts__spot { display: block; width: 3.2%; }
+  .parts__spot.is-picked { background: rgba(0, 0, 0, .18); box-shadow: 0 0 0 .3rem #000; }
+  .parts__leaders g.is-picked { opacity: 1; }
+  .parts__tip { position: absolute; z-index: 3; pointer-events: none; max-width: 32rem; padding: .6rem 1rem; background: #000; color: #fff; font-size: 1.4rem; line-height: 1.35; white-space: nowrap; }
+  .parts__tip strong { font-weight: 700; }
+  .parts__card { display: none; margin-top: 1.2rem; padding: 1rem 1.4rem 1.2rem; border: .1rem solid rgba(var(--color-foreground), .3); background: rgb(var(--color-background)); color: rgb(var(--color-foreground)); text-align: left; }
+  .parts__card.is-open { display: block; }
+  .parts__dialog .parts__card { background: #fff; color: #000; border-color: rgba(0, 0, 0, .3); }
+  .parts__card-head { display: flex; align-items: center; gap: 1rem; }
+  .parts__card-num { min-width: 2.4rem; font-weight: 700; font-size: 1.6rem; }
+  .parts__card-thumb { flex: none; width: 4.8rem; height: 4.8rem; object-fit: cover; border: .1rem solid rgba(0, 0, 0, .2); }
+  .parts__card-name { flex: 1 1 auto; font-size: 1.6rem; line-height: 1.3; }
+  .parts__card-price { font-weight: 700; font-size: 1.6rem; white-space: nowrap; }
+  .parts__card-close { flex: none; min-width: 4.4rem; min-height: 4.4rem; margin: -.6rem -1rem -.6rem 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 2.6rem; line-height: 1; cursor: pointer; }
+  .parts__card-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.6rem; flex-wrap: wrap; margin-top: .8rem; }
+  .parts__card-models { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; font-size: 1.5rem; }
+  .parts__card-models button { min-height: 4.4rem; padding: 0 1.8rem; border: .1rem solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .parts__card-buy form { display: flex; gap: .8rem; margin: 0; }
+  .parts__card-buy input[type='number'] { width: 5.6rem; height: 4.4rem; border: .1rem solid rgba(0, 0, 0, .55); background: transparent; color: inherit; font: inherit; font-size: 1.6rem; text-align: center; border-radius: 0; -moz-appearance: auto; }
+  .parts__card-buy .product-form__error-message-wrapper { margin: 0 0 .6rem; font-size: 1.4rem; color: #b00020; }
+  .parts__card-buy .product-form__error-message-wrapper[hidden] { display: none; }
+  .parts__card-buy .parts__link a { color: inherit; }
+  .parts__card-list { min-height: 4.4rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.5rem; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; }
+  @media (hover: none) { .parts__tip { display: none; } }
   .parts__leaders { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   .parts__leaders g { opacity: 0; transition: opacity .15s; }
   .parts__leaders g.is-on { opacity: 1; }
@@ -83,7 +106,7 @@
   @media screen and (min-width: 990px) {
     .parts.page-width { max-width: 160rem; }
     .parts__layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 4.8rem; align-items: start; }
-    .parts__diagram { position: sticky; top: calc(var(--header-height, 0px) + 2.4rem); margin: 0; max-width: max(64rem, calc((100vh - var(--header-height, 0px) - 6rem) * 1.146)); }
+    .parts__diagram { position: sticky; top: calc(var(--header-height, 0px) + 2.4rem); margin: 0; max-width: max(64rem, calc((100vh - var(--header-height, 0px) - 15rem) * 1.146)); }
     .parts__back { display: none; }
   }
   @media screen and (min-width: 990px) and (hover: hover) {
@@ -131,7 +154,7 @@
 -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <parts-table class="parts page-width" id="PartsTable-{{ section.id }}" style="display:block">
+  <parts-table class="parts page-width" id="PartsTable-{{ section.id }}" style="display:block" data-model-label="{{ section.settings.model_label | escape }}" data-list-text="{{ section.settings.card_list_text | escape }}">
     <div class="parts__intro">
       <p class="caption-with-letter-spacing">{{ product.vendor }}</p>
       <h1>{{ product.title | escape }}</h1>
@@ -210,6 +233,7 @@
             <span class="parts__cap-mobile">{{ section.settings.diagram_caption | escape }}</span>
             <span class="parts__cap-desktop">{{ section.settings.diagram_caption_desktop | escape }} <a href="{{ diagram | image_url: width: 4000 }}" data-photo data-wide data-alt="{{ section.settings.diagram_alt | escape }}" data-caption="{{ section.settings.diagram_caption_desktop | escape }}">{{ section.settings.full_size_text | escape }}</a></span>
           </figcaption>
+          <div class="parts__card" data-card aria-live="polite"></div>
         </figure>
       {%- endif -%}
 
@@ -316,6 +340,7 @@
     {%- endif -%}
     <dialog class="parts__dialog" data-photo-dialog aria-label="Part photo">
       <div class="parts__dialog-map" data-dialog-map><img src="data:," alt=""></div>
+      <div class="parts__card" data-card aria-live="polite"></div>
       <form method="dialog" class="parts__dialog-foot">
         <p></p>
         <button type="submit">Close</button>
@@ -331,18 +356,50 @@
       connectedCallback() {
         if (this.ready) return;
         this.ready = true;
+        this.dialog = this.querySelector('[data-photo-dialog]');
         this.addEventListener('change', (event) => {
           if (event.target.type === 'radio') this.setModel(event.target.value);
         });
         this.addEventListener('click', (event) => {
-          const dialog = this.querySelector('[data-photo-dialog]');
+          const dialog = this.dialog;
           if (event.target === dialog) dialog.close();
-          const jump = event.target.closest('[data-spot], [data-jump]');
+          const card = event.target.closest('[data-card]');
+          if (card) {
+            if (event.target.closest('[data-card-close]')) return this.closeCard(card);
+            if (event.target.closest('[data-card-list]')) {
+              const row = this.row(card.dataset.n);
+              if (dialog.open) dialog.close();
+              if (row) this.goTo(row);
+              return;
+            }
+            const model = event.target.closest('[data-card-model]');
+            if (model) {
+              const radio = this.querySelectorAll('.parts__model input[type="radio"]')[model.dataset.cardModel];
+              if (radio) {
+                radio.checked = true;
+                radio.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+              return;
+            }
+          }
+          const spot = event.target.closest('[data-spot]');
+          if (spot) {
+            const row = this.row(spot.dataset.spot);
+            if (!row) return;
+            event.preventDefault();
+            if (spot.closest('dialog')) {
+              this.openCard(spot.dataset.spot, dialog.querySelector('[data-card]'));
+            } else {
+              this.openCard(spot.dataset.spot, this.querySelector('[data-diagram] [data-card]'));
+              this.goTo(row, false);
+            }
+            return;
+          }
+          const jump = event.target.closest('[data-jump]');
           if (jump) {
-            const row = this.row(jump.dataset.spot || jump.dataset.jump);
+            const row = this.row(jump.dataset.jump);
             if (row) {
               event.preventDefault();
-              if (dialog.open) dialog.close();
               this.goTo(row);
             }
             return;
@@ -354,13 +411,15 @@
           image.src = photo.href;
           image.alt = photo.dataset.alt || photo.dataset.caption;
           const map = dialog.querySelector('[data-dialog-map]');
-          map.querySelectorAll('.parts__spot, .parts__leaders').forEach((el) => el.remove());
+          map.querySelectorAll('.parts__spot, .parts__leaders, [data-tip]').forEach((el) => el.remove());
           if (photo.hasAttribute('data-wide')) this.querySelectorAll('.parts__map .parts__spot, .parts__map .parts__leaders').forEach((el) => map.appendChild(el.cloneNode(true)));
+          map.querySelectorAll('.is-on, .is-picked').forEach((el) => el.classList.remove('is-on', 'is-picked'));
+          this.closeCard(dialog.querySelector('[data-card]'));
           dialog.classList.toggle('is-wide', photo.hasAttribute('data-wide'));
           dialog.querySelector('p').textContent = photo.dataset.caption;
           dialog.showModal();
         });
-        // Rows and diagram numbers light each other up.
+        // Rows and diagram numbers light each other up; a label shows the part on a computer.
         const light = (event, on) => {
           const row = event.target.closest('[data-row]');
           const spot = event.target.closest('[data-spot]');
@@ -369,6 +428,8 @@
           this.querySelectorAll('[data-spot="' + CSS.escape(number) + '"], [data-lead="' + CSS.escape(number) + '"]').forEach((el) => el.classList.toggle('is-on', on));
           const match = this.row(number);
           if (match) match.classList.toggle('is-on', on);
+          if (spot && event.type === 'mouseover') this.showTip(spot);
+          if (spot && event.type === 'mouseout') this.hideTip(spot);
         };
         this.addEventListener('mouseover', (event) => light(event, true));
         this.addEventListener('mouseout', (event) => light(event, false));
@@ -378,11 +439,17 @@
         this.addEventListener('submit', (event) => {
           const quantity = event.target.querySelector('[name="quantity"]');
           if (quantity && !(parseInt(quantity.value, 10) >= 1)) quantity.value = 1;
-          if (event.target.matches('[method="dialog"]') || this.querySelector('input[type="radio"]:checked')) return;
+          if (event.target.matches('[method="dialog"]')) return;
+          if (this.querySelector('.parts__model input[type="radio"]:checked')) {
+            if (event.target.closest('dialog [data-card]')) setTimeout(() => this.dialog.close(), 50);
+            return;
+          }
           event.preventDefault();
           event.stopPropagation();
+          const card = event.target.closest('[data-card]');
+          if (card) return this.openCard(card.dataset.n, card);
           this.querySelector('[data-model-error]').hidden = false;
-          const first = this.querySelector('input[type="radio"]');
+          const first = this.querySelector('.parts__model input[type="radio"]');
           first.focus({ preventScroll: true });
           this.querySelector('.parts__model').scrollIntoView({ block: 'center' });
         }, true);
@@ -400,7 +467,7 @@
           }, { passive: true });
         }
         const start = () => {
-          const checked = this.querySelector('input[type="radio"]:checked');
+          const checked = this.querySelector('.parts__model input[type="radio"]:checked');
           if (checked) this.setModel(checked.value);
         };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
@@ -409,19 +476,136 @@
       row(number) {
         return this.querySelector('[data-row="' + CSS.escape(String(number)) + '"]');
       }
-      goTo(row) {
+      partInfo(number) {
+        const row = this.row(number);
+        if (!row) return null;
+        const photo = row.querySelector('[data-photo] img');
+        return {
+          row,
+          name: row.querySelector('.parts__name span').textContent.trim(),
+          price: row.querySelector('.parts__price').textContent.trim(),
+          photo: photo ? photo.currentSrc || photo.src : '',
+          buy: row.querySelector('.parts__buy').firstElementChild
+        };
+      }
+      showTip(spot) {
+        const map = spot.parentElement;
+        const info = this.partInfo(spot.dataset.spot);
+        if (!info) return;
+        let tip = map.querySelector('[data-tip]');
+        if (!tip) {
+          tip = document.createElement('div');
+          tip.className = 'parts__tip';
+          tip.setAttribute('data-tip', '');
+          tip.setAttribute('aria-hidden', 'true');
+          map.appendChild(tip);
+        }
+        tip.textContent = '';
+        const num = document.createElement('strong');
+        num.textContent = spot.dataset.spot + ' ';
+        tip.append(num, info.name + ' · ' + info.price);
+        const left = parseFloat(spot.style.left);
+        const top = parseFloat(spot.style.top);
+        const x = left < 22 ? '0%' : left > 78 ? '-100%' : '-50%';
+        const y = top < 14 ? '2.2rem' : 'calc(-100% - 2.2rem)';
+        tip.style.left = spot.style.left;
+        tip.style.top = spot.style.top;
+        tip.style.transform = 'translate(' + x + ', ' + y + ')';
+        tip.hidden = false;
+      }
+      hideTip(spot) {
+        const tip = spot.parentElement.querySelector('[data-tip]');
+        if (tip) tip.hidden = true;
+      }
+      openCard(number, card) {
+        const info = this.partInfo(number);
+        if (!info || !card) return;
+        const map = card.closest('dialog') ? card.closest('dialog').querySelector('[data-dialog-map]') : this.querySelector('.parts__map');
+        map.querySelectorAll('.is-picked').forEach((el) => el.classList.remove('is-picked'));
+        map.querySelectorAll('[data-spot="' + CSS.escape(number) + '"], [data-lead="' + CSS.escape(number) + '"]').forEach((el) => el.classList.add('is-picked'));
+        card.dataset.n = number;
+        card.textContent = '';
+        const head = document.createElement('div');
+        head.className = 'parts__card-head';
+        const num = document.createElement('span');
+        num.className = 'parts__card-num';
+        num.textContent = number;
+        head.appendChild(num);
+        if (info.photo) {
+          const img = document.createElement('img');
+          img.className = 'parts__card-thumb';
+          img.src = info.photo;
+          img.alt = '';
+          head.appendChild(img);
+        }
+        const name = document.createElement('span');
+        name.className = 'parts__card-name';
+        name.textContent = info.name;
+        const price = document.createElement('span');
+        price.className = 'parts__card-price';
+        price.textContent = info.price;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'parts__card-close';
+        close.setAttribute('data-card-close', '');
+        close.setAttribute('aria-label', 'Close');
+        close.textContent = '×';
+        head.append(name, price, close);
+        card.appendChild(head);
+        const row = document.createElement('div');
+        row.className = 'parts__card-row';
+        const hasForm = info.buy && info.buy.querySelector('form');
+        const chosen = this.querySelector('.parts__model input[type="radio"]:checked');
+        if (hasForm && !chosen) {
+          const models = document.createElement('div');
+          models.className = 'parts__card-models';
+          const label = document.createElement('span');
+          label.textContent = this.dataset.modelLabel;
+          models.appendChild(label);
+          this.querySelectorAll('.parts__model label').forEach((modelLabel, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.setAttribute('data-card-model', index);
+            button.textContent = modelLabel.textContent.trim();
+            models.appendChild(button);
+          });
+          row.appendChild(models);
+        } else if (info.buy) {
+          const buy = document.createElement('div');
+          buy.className = 'parts__card-buy';
+          buy.appendChild(info.buy.cloneNode(true));
+          row.appendChild(buy);
+        }
+        const list = document.createElement('button');
+        list.type = 'button';
+        list.className = 'parts__card-list';
+        list.setAttribute('data-card-list', '');
+        list.textContent = this.dataset.listText;
+        row.appendChild(list);
+        card.appendChild(row);
+        card.classList.add('is-open');
+      }
+      closeCard(card) {
+        if (!card) return;
+        card.classList.remove('is-open');
+        card.textContent = '';
+        delete card.dataset.n;
+        const map = card.closest('dialog') ? card.closest('dialog').querySelector('[data-dialog-map]') : this.querySelector('.parts__map');
+        if (map) map.querySelectorAll('.is-picked').forEach((el) => el.classList.remove('is-picked'));
+      }
+      goTo(row, focus = true) {
         const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         row.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
         row.classList.add('is-flash');
         clearTimeout(row.flashTimer);
         row.flashTimer = setTimeout(() => row.classList.remove('is-flash'), 1800);
         const focusable = row.querySelector('button:not([disabled]), a, input');
-        if (focusable) focusable.focus({ preventScroll: true });
+        if (focus && focusable) focusable.focus({ preventScroll: true });
         history.replaceState(null, '', '#' + row.id);
       }
       setModel(index) {
         this.querySelector('[data-model-error]').hidden = true;
-        this.querySelectorAll('.parts__buy form').forEach((form) => {
+        this.querySelectorAll('tr .parts__buy form').forEach((form) => {
           const id = form.getAttribute('data-id-' + index);
           const button = form.querySelector('button');
           const available = Boolean(id) && form.getAttribute('data-available-' + index) === 'true';
@@ -431,6 +615,7 @@
           const price = form.getAttribute('data-price-' + index);
           if (price) form.closest('tr').querySelector('[data-price]').textContent = price;
         });
+        this.querySelectorAll('[data-card].is-open').forEach((card) => this.openCard(card.dataset.n, card));
       }
     });
   }
@@ -454,6 +639,7 @@
     { "type": "text", "id": "diagram_caption_desktop", "label": "Diagram caption (computer)", "default": "Click a number to find the part." },
     { "type": "text", "id": "full_size_text", "label": "Full size link text", "default": "Open the diagram full size" },
     { "type": "text", "id": "back_text", "label": "Back to diagram button (phone)", "default": "Back to diagram" },
+    { "type": "text", "id": "card_list_text", "label": "Part card link to the list", "default": "Show in list" },
     { "type": "text", "id": "model_label", "label": "Model question", "default": "Which hammer do you have?" },
     { "type": "text", "id": "model_error", "label": "Message when no model is chosen", "default": "Choose your hammer first, then add the part." },
     { "type": "text", "id": "ask_heading", "label": "Ask-us list heading", "default": "Major parts – ask us" },
