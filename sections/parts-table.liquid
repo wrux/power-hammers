@@ -1,17 +1,18 @@
 {%- comment -%}
-  Parts table: diagram on top, then one row per part.
+  Parts table: numbered diagram beside the parts list.
   - Parts on sale come from the product's variants. Option 1 must read "12 - Part name", option 2 is the model.
-  - Parts that are not sold online are "Extra row" blocks, slotted in by number.
+  - Parts that are not sold online are "Extra row" blocks, slotted in by number. Ticked "ask us" rows go in the separate list under the main one.
+  - Hotspots: one "number:left%:top%" per entry, measured on the diagram. Re-measure if the diagram image changes.
 {%- endcomment -%}
 <style>
   .parts { padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; }
   .parts__intro { max-width: 72rem; }
   .parts__intro h1 { margin: 0 0 1.2rem; }
-  .parts__diagram { margin: 3.2rem 0 4rem; }
-  .parts__diagram a { display: block; border: .1rem solid rgba(var(--color-foreground), .15); background: #fff; }
-  .parts__diagram img { display: block; width: 100%; height: auto; max-height: 92rem; object-fit: contain; }
-  .parts__diagram figcaption { margin-top: .8rem; font-size: 1.4rem; }
-  .parts__model { border: 0; margin: 0 0 2.4rem; padding: 0; }
+  .parts__quick { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin: 2rem 0 0; font-size: 1.5rem; }
+  .parts__quick-label { font-weight: 700; color: rgb(var(--color-foreground)); }
+  .parts__quick a { display: inline-flex; align-items: center; min-height: 4rem; padding: 0 1.4rem; border: .1rem solid rgba(var(--color-foreground), .35); color: rgb(var(--color-foreground)); text-decoration: none; }
+  .parts__quick a:hover { border-color: rgb(var(--color-foreground)); }
+  .parts__model { border: 0; margin: 3.2rem 0 2.4rem; padding: 0; }
   .parts__model legend { padding: 0; margin-bottom: 1rem; font-size: 1.8rem; color: rgb(var(--color-foreground)); }
   .parts__model-options { display: flex; flex-wrap: wrap; gap: 1rem; }
   .parts__model input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -19,43 +20,65 @@
   .parts__model input:checked + label { background: rgb(var(--color-foreground)); color: rgb(var(--color-background)); border-color: rgb(var(--color-foreground)); }
   .parts__model input:focus-visible + label { outline: .3rem solid rgba(var(--color-foreground), .6); outline-offset: .3rem; }
   .parts__model-error { margin: 1rem 0 0; font-size: 1.5rem; font-weight: 700; color: #b00020; }
+
+  .parts__diagram { margin: 0 0 3.2rem; }
+  .parts__map { position: relative; border: .1rem solid rgba(var(--color-foreground), .15); background: #fff; }
+  .parts__full { display: block; }
+  .parts__map img { display: block; width: 100%; height: auto; }
+  .parts__spot { display: none; position: absolute; width: 2.6%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; }
+  .parts__spot:hover, .parts__spot.is-on, .parts__spot:focus-visible { background: rgba(0, 0, 0, .18); box-shadow: 0 0 0 .3rem #000; outline: 0; }
+  .parts__diagram figcaption { margin-top: .8rem; font-size: 1.4rem; }
+  .parts__diagram figcaption a { color: rgb(var(--color-foreground)); text-underline-offset: .3rem; }
+  .parts__cap-desktop { display: none; }
+
   .parts__table { width: 100%; border-collapse: collapse; box-shadow: none; font-size: 1.6rem; }
-  .parts__table th, .parts__table td { border: 0; border-bottom: .1rem solid rgba(var(--color-foreground), .14); padding: 1rem 1.2rem; text-align: left; vertical-align: middle; font-size: 1.6rem; }
-  .parts__table thead th { border-bottom: .2rem solid rgb(var(--color-foreground)); font-size: 1.4rem; letter-spacing: .04rem; }
-  .parts__table tbody th { font-weight: 400; color: rgb(var(--color-foreground)); }
-  .parts__table .parts__num { width: 7rem; font-weight: 700; color: rgb(var(--color-foreground)); white-space: nowrap; }
-  .parts__table .parts__price { width: 14rem; text-align: right; white-space: nowrap; color: rgb(var(--color-foreground)); }
-  .parts__table .parts__buy { width: 23rem; padding-right: 0; }
+  .parts__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .parts__table, .parts__table tbody { display: block; }
+  .parts__table tr { display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; column-gap: 1.2rem; padding: 1.2rem .8rem; border-bottom: .1rem solid rgba(var(--color-foreground), .14); scroll-margin-top: 12rem; transition: background-color .6s; }
+  .parts__table th, .parts__table td { border: 0; padding: 0; text-align: left; font-size: 1.6rem; }
+  .parts__table tbody th { grid-column: 2; font-weight: 400; line-height: 1.35; color: rgb(var(--color-foreground)); }
+  .parts__table .parts__num { grid-row: 1 / span 2; align-self: start; font-weight: 700; color: rgb(var(--color-foreground)); white-space: nowrap; }
+  .parts__table .parts__price { grid-column: 2; grid-row: 2; color: rgb(var(--color-foreground)); white-space: nowrap; }
+  .parts__table .parts__buy { grid-column: 3; grid-row: 1 / span 2; }
+  .parts__table tr.is-on, .parts__table tr.is-flash { background: rgba(var(--color-foreground), .08); }
   .parts__buy form { display: flex; justify-content: flex-end; gap: .8rem; margin: 0; }
-  .parts__buy input[type='number'] { width: 6.4rem; height: 4.4rem; border: .1rem solid rgba(var(--color-foreground), .55); background: transparent; color: inherit; font: inherit; font-size: 1.6rem; text-align: center; border-radius: 0; -moz-appearance: auto; }
-  .parts .parts__add { min-width: 10rem; min-height: 4.4rem; padding: 0 1.6rem; font-size: 1.5rem; }
+  .parts__buy input[type='number'] { width: 5.6rem; height: 4.4rem; border: .1rem solid rgba(var(--color-foreground), .55); background: transparent; color: inherit; font: inherit; font-size: 1.6rem; text-align: center; border-radius: 0; -moz-appearance: auto; }
+  .parts .parts__add { min-width: 8.4rem; min-height: 4.4rem; padding: 0 1.4rem; font-size: 1.5rem; }
   .parts__link { display: flex; justify-content: flex-end; }
   .parts__link a { display: inline-flex; align-items: center; min-height: 4.4rem; color: rgb(var(--color-foreground)); text-underline-offset: .3rem; }
   .parts__buy .product-form__error-message-wrapper { margin: .6rem 0 0; text-align: right; font-size: 1.4rem; color: #b00020; }
   .parts__buy .product-form__error-message-wrapper[hidden] { display: none; }
-  .parts__help { max-width: 72rem; margin-top: 4rem; }
+  .parts__ask { margin-top: 4.8rem; }
+  .parts__ask h2 { margin: 0 0 .8rem; }
+  .parts__ask-intro { margin-bottom: 1.2rem; }
+  .parts__ask-intro p { margin: 0; }
+  .parts__help { max-width: 72rem; margin-top: 4.8rem; }
   .parts__name { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.4rem; }
   .parts__photo { display: block; flex: none; width: 5.6rem; height: 5.6rem; border: .1rem solid rgba(var(--color-foreground), .25); cursor: zoom-in; }
   .parts__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .parts__photo:focus-visible { outline: .3rem solid rgba(var(--color-foreground), .6); outline-offset: .3rem; }
-  .parts__dialog { max-width: min(92vw, 80rem); padding: 1.6rem; border: 0; background: #fff; color: #121212; }
+  .parts__dialog { max-width: min(92vw, 80rem); padding: 1.6rem; border: 0; background: #fff; color: #000; }
   .parts__dialog::backdrop { background: rgba(0, 0, 0, .7); }
   .parts__dialog img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; margin: 0 auto; }
   .parts__dialog-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; margin-top: 1.2rem; font-size: 1.6rem; }
   .parts__dialog-foot p { margin: 0; }
-  .parts__dialog button { min-width: 8rem; min-height: 4.4rem; border: .1rem solid #121212; background: #fff; color: #121212; font: inherit; cursor: pointer; }
-  @media screen and (max-width: 749px) {
-    .parts__diagram { margin: 2.4rem 0 3.2rem; }
-    .parts__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .parts__table, .parts__table tbody { display: block; }
-    .parts__table tr { display: grid; grid-template-columns: 3.6rem 1fr auto; align-items: center; column-gap: .8rem; padding: 1.2rem 0; border-bottom: .1rem solid rgba(var(--color-foreground), .14); }
-    .parts__table tbody th, .parts__table td { border: 0; padding: 0; }
-    .parts__table .parts__num { grid-row: 1 / span 2; align-self: start; width: auto; }
-    .parts__table tbody th { grid-column: 2; line-height: 1.35; }
-    .parts__table .parts__price { grid-column: 2; grid-row: 2; width: auto; text-align: left; }
-    .parts__table .parts__buy { grid-column: 3; grid-row: 1 / span 2; width: auto; }
-    .parts .parts__add { min-width: 7.6rem; padding: 0 1.2rem; }
-    .parts__buy input[type='number'] { width: 5.2rem; }
+  .parts__dialog button { min-width: 8rem; min-height: 4.4rem; border: .1rem solid #000; background: #fff; color: #000; font: inherit; cursor: pointer; }
+  .parts__back { position: fixed; right: 1.6rem; bottom: 1.6rem; z-index: 3; display: inline-flex; align-items: center; min-height: 4.4rem; padding: 0 1.6rem; background: #000; color: #fff; font-size: 1.5rem; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .parts__back.is-shown { opacity: 1; visibility: visible; }
+
+  @media screen and (min-width: 990px) {
+    .parts__layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4.8rem; align-items: start; }
+    .parts__diagram { position: sticky; top: 2.4rem; margin: 0; }
+    .parts__back { display: none; }
+  }
+  @media screen and (min-width: 990px) and (hover: hover) {
+    .parts__spot { display: block; }
+    .parts__full { pointer-events: none; }
+    .parts__cap-mobile { display: none; }
+    .parts__cap-desktop { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .parts__table tr, .parts__back { transition: none; }
   }
 </style>
 
@@ -65,6 +88,7 @@
   assign models = product.variants | map: 'option2' | uniq
 
   assign keys = ''
+  assign ask_keys = ''
   assign previous = ''
   for variant in product.variants
     if variant.option1 != previous
@@ -79,9 +103,16 @@
       continue
     endif
     assign padded = block.settings.number | prepend: '000' | slice: -3, 3
-    assign keys = keys | append: padded | append: '|x|' | append: forloop.index0 | append: ','
+    if block.settings.ask_list
+      assign ask_keys = ask_keys | append: padded | append: '|x|' | append: forloop.index0 | append: ','
+    else
+      assign keys = keys | append: padded | append: '|x|' | append: forloop.index0 | append: ','
+    endif
   endfor
   assign keys = keys | split: ',' | sort
+  assign ask_keys = ask_keys | split: ',' | sort
+  assign spots = section.settings.hotspots | newline_to_br | strip_newlines | replace: '<br />', ' ' | split: ' '
+  assign quick = section.settings.quick_parts | split: ','
 -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
@@ -90,16 +121,36 @@
       <p class="caption-with-letter-spacing">{{ product.vendor }}</p>
       <h1>{{ product.title | escape }}</h1>
       <div class="rte">{{ section.settings.intro }}</div>
+      {%- if quick.size > 0 -%}
+        <nav class="parts__quick" aria-label="{{ section.settings.quick_label | escape }}">
+          <span class="parts__quick-label">{{ section.settings.quick_label | escape }}</span>
+          {%- for item in quick -%}
+            {%- liquid
+              assign bits = item | split: ':'
+              assign quick_number = bits[0] | strip
+              assign quick_name = bits[1] | strip
+              if quick_number == blank
+                continue
+              endif
+              if quick_name == blank
+                for variant in product.variants
+                  assign v_number = variant.option1 | split: ' - ' | first | strip
+                  if v_number == quick_number
+                    assign prefix = v_number | append: ' - '
+                    assign quick_name = variant.option1 | remove_first: prefix
+                    break
+                  endif
+                endfor
+              endif
+              if quick_name == blank
+                assign quick_name = 'Part ' | append: quick_number
+              endif
+            -%}
+            <a href="#part-{{ quick_number | handleize }}" data-jump="{{ quick_number | escape }}">{{ quick_name | escape }}</a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
     </div>
-
-    {%- if diagram != blank -%}
-      <figure class="parts__diagram">
-        <a href="{{ diagram | image_url: width: 4000 }}" target="_blank" rel="noopener" aria-label="Open the numbered parts diagram full size in a new tab">
-          {{ diagram | image_url: width: 2400 | image_tag: widths: '600, 900, 1200, 1600, 2400', sizes: '(min-width: 1200px) 1100px, 95vw', loading: 'eager', alt: section.settings.diagram_alt }}
-        </a>
-        <figcaption>{{ section.settings.diagram_caption | escape }}</figcaption>
-      </figure>
-    {%- endif -%}
 
     <fieldset class="parts__model">
       <legend>{{ section.settings.model_label | escape }}</legend>
@@ -114,78 +165,127 @@
       <p class="parts__model-error" role="alert" data-model-error hidden>{{ section.settings.model_error | escape }}</p>
     </fieldset>
 
-    <table class="parts__table">
-      <caption class="visually-hidden">{{ product.title | escape }}</caption>
-      <thead>
-        <tr>
-          <th scope="col">No.</th>
-          <th scope="col">Part</th>
-          <th scope="col" class="parts__price">Price each</th>
-          <th scope="col" class="parts__buy"><span class="visually-hidden">Quantity and add to cart</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        {%- for key in keys -%}
-          {%- liquid
-            if key == blank
-              continue
-            endif
-            assign bits = key | split: '|'
-            assign index = bits[2] | plus: 0
-          -%}
-          {%- if bits[1] == 'v' -%}
-            {%- liquid
-              assign first_variant = product.variants[index]
-              assign number = first_variant.option1 | split: ' - ' | first | strip
-              assign prefix = number | append: ' - '
-              assign name = first_variant.option1 | remove_first: prefix
-              assign low = first_variant.price
-              assign high = first_variant.price
-              for variant in product.variants offset: index limit: models.size
-                if variant.option1 == first_variant.option1
-                  assign low = low | at_most: variant.price
-                  assign high = high | at_least: variant.price
+    <div class="parts__layout">
+      {%- if diagram != blank -%}
+        <figure class="parts__diagram" id="PartsDiagram-{{ section.id }}" data-diagram>
+          <div class="parts__map">
+            <a class="parts__full" href="{{ diagram | image_url: width: 4000 }}" target="_blank" rel="noopener" aria-label="Open the numbered parts diagram full size in a new tab">
+              {{ diagram | image_url: width: 2400 | image_tag: widths: '600, 900, 1200, 1600, 2400', sizes: '(min-width: 990px) 640px, 95vw', loading: 'eager', alt: section.settings.diagram_alt }}
+            </a>
+            {%- for spot in spots -%}
+              {%- assign s = spot | split: ':' -%}
+              {%- if s.size == 3 -%}
+                <a class="parts__spot" href="#part-{{ s[0] | handleize }}" data-spot="{{ s[0] | escape }}" style="left: {{ s[1] }}%; top: {{ s[2] }}%;" aria-label="Part {{ s[0] | escape }}"></a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <figcaption>
+            <span class="parts__cap-mobile">{{ section.settings.diagram_caption | escape }}</span>
+            <span class="parts__cap-desktop">{{ section.settings.diagram_caption_desktop | escape }} <a href="{{ diagram | image_url: width: 4000 }}" target="_blank" rel="noopener">{{ section.settings.full_size_text | escape }}</a></span>
+          </figcaption>
+        </figure>
+      {%- endif -%}
+
+      <div class="parts__lists">
+        <table class="parts__table">
+          <caption class="visually-hidden">{{ product.title | escape }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">No.</th>
+              <th scope="col">Part</th>
+              <th scope="col">Price each</th>
+              <th scope="col">Quantity and add to cart</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for key in keys -%}
+              {%- liquid
+                if key == blank
+                  continue
                 endif
-              endfor
-            -%}
-            <tr id="part-{{ number | handleize }}">
-              <td class="parts__num">{{ number }}</td>
-              <th scope="row"><div class="parts__name"><span>{{ name | escape }}</span>{%- render 'parts-photo', blocks: section.blocks, number: number -%}</div></th>
-              <td class="parts__price" data-price>{% if high > low %}From {% endif %}{{ low | money }}</td>
-              <td class="parts__buy">
-                <product-form data-hide-errors="false">
-                  <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
-                  <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" novalidate
-                    {% for variant in product.variants offset: index limit: models.size %}{% if variant.option1 == first_variant.option1 %}{% for model in models %}{% if model == variant.option2 %}data-id-{{ forloop.index0 }}="{{ variant.id }}" data-price-{{ forloop.index0 }}="{{ variant.price | money | strip_html | escape }}" data-available-{{ forloop.index0 }}="{{ variant.available }}" {% endif %}{% endfor %}{% endif %}{% endfor %}>
-                    <input type="hidden" name="id" value="">
-                    <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity, {{ name | escape }}">
-                    <button type="submit" class="button button--secondary parts__add" aria-label="Add {{ name | escape }} to cart">
-                      <span>Add</span>
-                      {%- render 'loading-spinner' -%}
-                    </button>
-                  </form>
-                </product-form>
-              </td>
-            </tr>
-          {%- else -%}
-            {%- assign row = section.blocks[index] -%}
-            <tr id="part-{{ row.settings.number | handleize }}" {{ row.shopify_attributes }}>
-              <td class="parts__num">{{ row.settings.number | escape }}</td>
-              <th scope="row"><div class="parts__name"><span>{{ row.settings.name | escape }}</span>{%- render 'parts-photo', blocks: section.blocks, number: row.settings.number -%}</div></th>
-              <td class="parts__price">{{ row.settings.price_text | escape }}</td>
-              <td class="parts__buy">
-                {%- if row.settings.link != blank and row.settings.link_text != blank -%}
-                  <div class="parts__link"><a href="{{ row.settings.link }}" aria-label="{{ row.settings.link_text | escape }}, {{ row.settings.name | escape }}">{{ row.settings.link_text | escape }}</a></div>
-                {%- endif -%}
-              </td>
-            </tr>
-          {%- endif -%}
-        {%- endfor -%}
-      </tbody>
-    </table>
+                assign bits = key | split: '|'
+                assign index = bits[2] | plus: 0
+              -%}
+              {%- if bits[1] == 'v' -%}
+                {%- liquid
+                  assign first_variant = product.variants[index]
+                  assign number = first_variant.option1 | split: ' - ' | first | strip
+                  assign prefix = number | append: ' - '
+                  assign name = first_variant.option1 | remove_first: prefix
+                  assign low = first_variant.price
+                  assign high = first_variant.price
+                  for variant in product.variants offset: index limit: models.size
+                    if variant.option1 == first_variant.option1
+                      assign low = low | at_most: variant.price
+                      assign high = high | at_least: variant.price
+                    endif
+                  endfor
+                -%}
+                <tr id="part-{{ number | handleize }}" data-row="{{ number | escape }}">
+                  <td class="parts__num">{{ number }}</td>
+                  <th scope="row"><div class="parts__name"><span>{{ name | escape }}</span>{%- render 'parts-photo', blocks: section.blocks, number: number -%}</div></th>
+                  <td class="parts__price" data-price>{% if high > low %}From {% endif %}{{ low | money }}</td>
+                  <td class="parts__buy">
+                    <product-form data-hide-errors="false">
+                      <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+                      <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" novalidate
+                        {% for variant in product.variants offset: index limit: models.size %}{% if variant.option1 == first_variant.option1 %}{% for model in models %}{% if model == variant.option2 %}data-id-{{ forloop.index0 }}="{{ variant.id }}" data-price-{{ forloop.index0 }}="{{ variant.price | money | strip_html | escape }}" data-available-{{ forloop.index0 }}="{{ variant.available }}" {% endif %}{% endfor %}{% endif %}{% endfor %}>
+                        <input type="hidden" name="id" value="">
+                        <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity, {{ name | escape }}">
+                        <button type="submit" class="button button--secondary parts__add" aria-label="Add {{ name | escape }} to cart">
+                          <span>Add</span>
+                          {%- render 'loading-spinner' -%}
+                        </button>
+                      </form>
+                    </product-form>
+                  </td>
+                </tr>
+              {%- else -%}
+                {%- assign row = section.blocks[index] -%}
+                {%- render 'parts-extra-row', row: row, blocks: section.blocks -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        {%- if ask_keys.size > 0 -%}
+          <div class="parts__ask">
+            <h2 class="h3">{{ section.settings.ask_heading | escape }}</h2>
+            {%- if section.settings.ask_intro != blank -%}<div class="parts__ask-intro rte">{{ section.settings.ask_intro }}</div>{%- endif -%}
+            <table class="parts__table">
+              <caption class="visually-hidden">{{ section.settings.ask_heading | escape }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">No.</th>
+                  <th scope="col">Part</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Enquire</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for key in ask_keys -%}
+                  {%- liquid
+                    if key == blank
+                      continue
+                    endif
+                    assign bits = key | split: '|'
+                    assign index = bits[2] | plus: 0
+                    assign row = section.blocks[index]
+                  -%}
+                  {%- render 'parts-extra-row', row: row, blocks: section.blocks -%}
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
 
     {%- if section.settings.help != blank -%}
       <div class="parts__help rte">{{ section.settings.help }}</div>
+    {%- endif -%}
+    {%- if diagram != blank -%}
+      <a class="parts__back" href="#PartsDiagram-{{ section.id }}" data-back>{{ section.settings.back_text | escape }}</a>
     {%- endif -%}
     <dialog class="parts__dialog" data-photo-dialog aria-label="Part photo">
       <img src="data:," alt="">
@@ -210,6 +310,15 @@
         this.addEventListener('click', (event) => {
           const dialog = this.querySelector('[data-photo-dialog]');
           if (event.target === dialog) dialog.close();
+          const jump = event.target.closest('[data-spot], [data-jump]');
+          if (jump) {
+            const row = this.row(jump.dataset.spot || jump.dataset.jump);
+            if (row) {
+              event.preventDefault();
+              this.goTo(row);
+            }
+            return;
+          }
           const photo = event.target.closest('[data-photo]');
           if (!photo || !dialog.showModal || event.metaKey || event.ctrlKey) return;
           event.preventDefault();
@@ -219,6 +328,20 @@
           dialog.querySelector('p').textContent = photo.dataset.caption;
           dialog.showModal();
         });
+        // Rows and diagram numbers light each other up.
+        const light = (event, on) => {
+          const row = event.target.closest('[data-row]');
+          const spot = event.target.closest('[data-spot]');
+          const number = row ? row.dataset.row : spot ? spot.dataset.spot : null;
+          if (number === null) return;
+          this.querySelectorAll('[data-spot="' + CSS.escape(number) + '"]').forEach((el) => el.classList.toggle('is-on', on));
+          const match = this.row(number);
+          if (match) match.classList.toggle('is-on', on);
+        };
+        this.addEventListener('mouseover', (event) => light(event, true));
+        this.addEventListener('mouseout', (event) => light(event, false));
+        this.addEventListener('focusin', (event) => light(event, true));
+        this.addEventListener('focusout', (event) => light(event, false));
         // Runs before the theme's own add-to-cart code, so no part is added until a model is chosen.
         this.addEventListener('submit', (event) => {
           const quantity = event.target.querySelector('[name="quantity"]');
@@ -231,12 +354,38 @@
           first.focus({ preventScroll: true });
           this.querySelector('.parts__model').scrollIntoView({ block: 'center' });
         }, true);
+        // Phone: a "back to diagram" button once the diagram has scrolled away.
+        const diagram = this.querySelector('[data-diagram]');
+        const back = this.querySelector('[data-back]');
+        if (diagram && back && 'IntersectionObserver' in window) {
+          let above = false;
+          new IntersectionObserver(([entry]) => {
+            above = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+            back.classList.toggle('is-shown', above && this.getBoundingClientRect().bottom > window.innerHeight);
+          }).observe(diagram);
+          window.addEventListener('scroll', () => {
+            back.classList.toggle('is-shown', above && this.getBoundingClientRect().bottom > window.innerHeight);
+          }, { passive: true });
+        }
         const start = () => {
           const checked = this.querySelector('input[type="radio"]:checked');
           if (checked) this.setModel(checked.value);
         };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
         else start();
+      }
+      row(number) {
+        return this.querySelector('[data-row="' + CSS.escape(String(number)) + '"]');
+      }
+      goTo(row) {
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        row.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+        row.classList.add('is-flash');
+        clearTimeout(row.flashTimer);
+        row.flashTimer = setTimeout(() => row.classList.remove('is-flash'), 1800);
+        const focusable = row.querySelector('button:not([disabled]), a, input');
+        if (focusable) focusable.focus({ preventScroll: true });
+        history.replaceState(null, '', '#' + row.id);
       }
       setModel(index) {
         this.querySelector('[data-model-error]').hidden = true;
@@ -264,11 +413,19 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>Find the number on the diagram, then add the part from the list.</p>" },
+    { "type": "text", "id": "quick_label", "label": "Quick links label", "default": "Most ordered:" },
+    { "type": "text", "id": "quick_parts", "label": "Quick links", "info": "Diagram numbers, separated by commas. Add a name after a colon to change the link text, e.g. 3:Die sets, 54" },
     { "type": "image_picker", "id": "diagram", "label": "Diagram", "info": "Leave empty to use the product's first image." },
     { "type": "text", "id": "diagram_alt", "label": "Diagram description", "default": "Numbered parts diagram" },
-    { "type": "text", "id": "diagram_caption", "label": "Diagram caption", "default": "Tap the diagram to open it full size." },
+    { "type": "textarea", "id": "hotspots", "label": "Clickable numbers", "info": "One entry per circled number: number:left%:top%, measured on this diagram. Re-measure if the diagram changes." },
+    { "type": "text", "id": "diagram_caption", "label": "Diagram caption (phone)", "default": "Tap the diagram to open it full size." },
+    { "type": "text", "id": "diagram_caption_desktop", "label": "Diagram caption (computer)", "default": "Click a number to find the part." },
+    { "type": "text", "id": "full_size_text", "label": "Full size link text", "default": "Open the diagram full size" },
+    { "type": "text", "id": "back_text", "label": "Back to diagram button (phone)", "default": "Back to diagram" },
     { "type": "text", "id": "model_label", "label": "Model question", "default": "Which hammer do you have?" },
     { "type": "text", "id": "model_error", "label": "Message when no model is chosen", "default": "Choose your hammer first, then add the part." },
+    { "type": "text", "id": "ask_heading", "label": "Ask-us list heading", "default": "Major parts – ask us" },
+    { "type": "richtext", "id": "ask_intro", "label": "Ask-us list text" },
     { "type": "richtext", "id": "help", "label": "Text under the table" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 64 },
@@ -292,7 +449,8 @@
         { "type": "text", "id": "name", "label": "Part name" },
         { "type": "text", "id": "price_text", "label": "Text in price column", "default": "Price on request" },
         { "type": "text", "id": "link_text", "label": "Link text", "default": "Get a quote" },
-        { "type": "url", "id": "link", "label": "Link" }
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "ask_list", "label": "Show in the ask-us list", "default": true }
       ]
     }
   ],

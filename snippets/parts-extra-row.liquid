@@ -1,0 +1,11 @@
+{%- comment -%} One "Extra row" block from the parts table. Needs: row, blocks. {%- endcomment -%}
+<tr id="part-{{ row.settings.number | handleize }}" data-row="{{ row.settings.number | escape }}" {{ row.shopify_attributes }}>
+  <td class="parts__num">{{ row.settings.number | escape }}</td>
+  <th scope="row"><div class="parts__name"><span>{{ row.settings.name | escape }}</span>{%- render 'parts-photo', blocks: blocks, number: row.settings.number -%}</div></th>
+  <td class="parts__price">{{ row.settings.price_text | escape }}</td>
+  <td class="parts__buy">
+    {%- if row.settings.link != blank and row.settings.link_text != blank -%}
+      <div class="parts__link"><a href="{{ row.settings.link }}" aria-label="{{ row.settings.link_text | escape }}, {{ row.settings.name | escape }}">{{ row.settings.link_text | escape }}</a></div>
+    {%- endif -%}
+  </td>
+</tr>

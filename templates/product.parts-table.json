@@ -19,7 +19,8 @@
             "name": "Bottom die",
             "price_text": "Sold as a set",
             "link_text": "View die set",
-            "link": "/products/sahinler-die-set"
+            "link": "/products/sahinler-die-set",
+            "ask_list": false
           }
         },
         "part_4": {
@@ -29,7 +30,8 @@
             "name": "Top die",
             "price_text": "Sold as a set",
             "link_text": "View die set",
-            "link": "/products/sahinler-die-set"
+            "link": "/products/sahinler-die-set",
+            "ask_list": false
           }
         },
         "part_5": {
@@ -228,7 +230,13 @@
         "help": "<h3>Heavy parts</h3><p>We quote heavy parts with freight to your address. Call (682) 222-9269 or email sales@powerhammers.com.</p><h3>Belts and bearings</h3><p>These are standard sizes that a local supplier can usually match faster. Ask us if you can't find one.</p><h3>Delivery</h3><p>Parts are ordered from the factory in Turkey. Delivery is added at checkout for US addresses. If your hammer is stopped, call us first and we will find the fastest way to get the part to you.</p><h3>Not sure it fits?</h3><p>Older hammers can differ. Send us your model, serial number and a photo before you order.</p>",
         "color_scheme": "scheme-1",
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "hotspots": "1:97.80:67.87\n2:97.68:59.97\n3:97.80:63.30\n4:97.68:56.93\n5:97.68:51.11\n6:97.68:54.16\n7:97.68:38.23\n8:97.68:48.20\n9:97.80:34.49\n10:97.92:26.32\n11:97.68:20.78\n12:97.80:6.65\n13:94.14:2.63\n14:79.85:2.77\n15:74.85:2.63\n16:69.84:2.77\n17:65.45:2.77\n18:60.44:2.63\n19:57.88:2.77\n20:54.70:2.77\n21:82.91:2.77\n22:87.18:2.63\n23:62.76:2.63\n23:90.72:2.63\n24:97.68:30.47\n25:51.89:2.77\n26:47.99:2.63\n27:34.55:2.63\n28:42.37:2.63\n29:24.30:2.77\n30:2.56:8.73\n31:19.54:2.91\n32:2.56:13.02\n33:2.44:3.60\n34:2.56:29.64\n35:2.56:33.66\n36:2.32:41.14\n37:2.56:44.88\n38:2.56:49.31\n39:2.44:53.74\n40:2.56:85.04\n41:2.56:89.20\n42:2.56:62.05\n43:2.44:70.50\n44:2.56:74.65\n45:97.80:91.83\n46:97.80:79.78\n47:97.80:73.13\n48:97.80:85.32\n49:2.44:57.20\n50:2.56:80.19\n51:37.97:2.63\n51:97.80:45.43\n52:29.55:2.77\n52:97.80:15.37\n53:2.20:37.40\n53:97.68:41.83\n54:40.05:2.49\n54:71.06:55.40\n55:44.93:2.49\n56:16.00:2.49\n57:11.11:2.63\n58:2.56:66.62\n59:32.23:97.37\n60:39.56:97.51\n61:45.18:97.51\n62:51.65:97.51",
+        "quick_label": "Most ordered:",
+        "quick_parts": "3:Die sets, 2:Die keys, 54, 52",
+        "diagram_caption_desktop": "Click a number to find the part.",
+        "ask_heading": "Major parts – ask us",
+        "ask_intro": "<p>We quote these with freight to your address. Bearings and belts are standard sizes that a local supplier can usually match faster.</p>"
       }
     },
     "related-products": {
