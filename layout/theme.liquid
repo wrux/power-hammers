@@ -10,6 +10,22 @@
     {%- if template.name == 'list-collections' or template.name == 'collection' and collection.handle == 'all' -%}
       <meta name="robots" content="noindex, follow">
     {%- endif -%}
+    {%- if request.page_type == 'page' and page.handle == 'powerhammers-faqs' -%}
+      {%- assign ph_parts = page.content | split: '<h2>' -%}
+      <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {%- assign ph_first = true -%}
+        {%- for part in ph_parts -%}
+          {%- if part contains '</h2>' -%}
+            {%- assign qa = part | split: '</h2>' -%}
+            {%- unless ph_first -%},{%- endunless -%}
+            {%- assign ph_first = false -%}
+            {"@type":"Question","name":{{ qa[0] | strip_html | strip | json }},"acceptedAnswer":{"@type":"Answer","text":{{ qa[1] | strip_html | strip | json }}}}
+          {%- endif -%}
+        {%- endfor -%}
+        ]}
+      </script>
+    {%- endif -%}
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">

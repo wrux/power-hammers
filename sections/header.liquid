@@ -408,24 +408,29 @@
 
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
-    "name": {{ shop.name | json }},
-    {% if settings.logo %}
-      "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
-    {% endif %}
+    "name": "PowerHammers",
+    "legalName": "PowerHammers LLC",
+    "url": {{ request.origin | json }},
+    "logo": "https://cdn.shopify.com/s/files/1/0788/3338/5794/files/power-hammers-logo.svg",
+    "description": "US dealer of blacksmith power hammers, forging presses, dies and spare parts, based in Fort Worth, Texas. Sells and supports Anyang ST, Sahinler and Say-Mak hammers.",
+    "telephone": "+1-682-222-9269",
+    "email": "sales@powerhammers.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Fort Worth",
+      "addressRegion": "TX",
+      "addressCountry": "US"
+    },
     "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ request.origin | append: page.url | json }}
+      "https://www.youtube.com/@powerhammers",
+      "https://www.facebook.com/power.hammers.official",
+      "https://www.instagram.com/powerhammers",
+      "https://www.tiktok.com/@powerhammers",
+      "https://x.com/powerhammers",
+      "https://www.pinterest.com/PowerHammers/"
+    ]
   }
 </script>
 
