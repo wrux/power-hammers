@@ -38,7 +38,10 @@
 .ph-size__model span { font-size: clamp(14px, 1.2vw, 16px); line-height: 1.35; }
 .ph-size__bar { display: flex; align-items: center; gap: 8px 18px; font-size: clamp(15px, 1.5vw, 20px); line-height: 1.25; }
 .ph-size__dot { width: 84px; flex: none; display: flex; justify-content: center; }
-.ph-size__dot i { display: block; width: calc(var(--mm) * .95px); height: calc(var(--mm) * .95px); border-radius: 50%; background: rgb(var(--color-foreground)); }
+.ph-size__dot i { position: relative; display: block; width: calc(var(--mm) * .95px); height: calc(var(--mm) * .95px); margin-block: 14px; border-radius: 50%; background: rgb(var(--color-foreground)); }
+.ph-size__dot i::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 6px); height: 9px; box-sizing: border-box; border-inline: 1.5px solid rgb(var(--color-foreground)); background: linear-gradient(rgb(var(--color-foreground)), rgb(var(--color-foreground))) center / 100% 1.5px no-repeat; }
+.ph-size__note { margin: 0; padding: 16px 0 28px; border-top: 2px solid rgb(var(--color-foreground)); font-size: clamp(14px, 1.2vw, 16px); line-height: 1.4; }
+.ph-size__note + .ph-size__foot { border-top: 0; padding-top: 0; }
 .ph-size__price { font-size: clamp(17px, 1.8vw, 24px); line-height: 1.25; font-weight: 700; }
 .ph-size__foot { border-top: 2px solid rgb(var(--color-foreground)); padding-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .ph-size__foot .ph__lead { flex: 1 1 320px; max-width: 56ch; }

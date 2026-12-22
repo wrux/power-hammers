@@ -39,6 +39,7 @@
         {%- endfor -%}
       </tbody>
     </table>
+    {%- if section.settings.ram_note != blank -%}<p class="ph-size__note ph__muted">{{ section.settings.ram_note | escape }}</p>{%- endif -%}
     <div class="ph-size__foot">
       <div class="ph__lead">{{ section.settings.foot }}</div>
       {%- if section.settings.button_label != blank -%}
@@ -56,8 +57,9 @@
     { "type": "textarea", "id": "intro", "label": "Intro" },
     { "type": "text", "id": "col_ram", "label": "Column 1", "default": "Ram weight" },
     { "type": "text", "id": "col_model", "label": "Column 2", "default": "Model" },
-    { "type": "text", "id": "col_bar", "label": "Column 3", "default": "Best for bar up to" },
+    { "type": "text", "id": "col_bar", "label": "Column 3", "default": "Forges up to" },
     { "type": "text", "id": "col_price", "label": "Column 4", "default": "Price" },
+    { "type": "textarea", "id": "ram_note", "label": "Note under the table" },
     { "type": "richtext", "id": "foot", "label": "Text under the table" },
     { "type": "text", "id": "button_label", "label": "Button", "default": "See all the hammers" },
     { "type": "url", "id": "button_link", "label": "Button link" },
