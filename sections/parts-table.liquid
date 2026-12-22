@@ -277,12 +277,12 @@
                 <tr id="part-{{ number | handleize }}" data-row="{{ number | escape }}">
                   <td class="parts__num">{{ number }}</td>
                   <th scope="row"><div class="parts__name"><span>{{ name | escape }}</span>{%- render 'parts-photo', blocks: section.blocks, number: number -%}</div></th>
-                  <td class="parts__price" data-price>{% if high > low %}From {% endif %}{{ low | money }}</td>
+                  <td class="parts__price" data-price>{% if high > low %}From {% endif %}{{ low | money }}{% render "ph-currency-code" %}</td>
                   <td class="parts__buy">
                     <product-form data-hide-errors="false">
                       <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
                       <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" novalidate
-                        {% for variant in product.variants offset: index limit: models.size %}{% if variant.option1 == first_variant.option1 %}{% for model in models %}{% if model == variant.option2 %}data-id-{{ forloop.index0 }}="{{ variant.id }}" data-price-{{ forloop.index0 }}="{{ variant.price | money | strip_html | escape }}" data-available-{{ forloop.index0 }}="{{ variant.available }}" {% endif %}{% endfor %}{% endif %}{% endfor %}>
+                        {% for variant in product.variants offset: index limit: models.size %}{% if variant.option1 == first_variant.option1 %}{% for model in models %}{% if model == variant.option2 %}data-id-{{ forloop.index0 }}="{{ variant.id }}" data-price-{{ forloop.index0 }}="{{ variant.price | money | strip_html | escape }}{% render "ph-currency-code" %}" data-available-{{ forloop.index0 }}="{{ variant.available }}" {% endif %}{% endfor %}{% endif %}{% endfor %}>
                         <input type="hidden" name="id" value="">
                         <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity, {{ name | escape }}">
                         <button type="submit" class="button button--secondary parts__add" aria-label="Add {{ name | escape }} to cart">

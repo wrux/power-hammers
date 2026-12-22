@@ -17,5 +17,6 @@
   endfor
   if ph_low > 0
     echo ph_low | money_without_trailing_zeros
+    render "ph-currency-code"
   endif
 -%}

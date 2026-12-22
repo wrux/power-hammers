@@ -19,5 +19,5 @@
 {%- if ph_enquiry -%}
   <span class="ph-enquiry">On enquiry</span>
 {%- else -%}
-  {%- if ph_from -%}<span class="ph-from">From </span>{%- endif -%}{{ product.price_min | money_without_trailing_zeros }}
+  {%- if ph_from -%}<span class="ph-from">From </span>{%- endif -%}{{ product.price_min | money_without_trailing_zeros }}{% render "ph-currency-code" %}
 {%- endif -%}

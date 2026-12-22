@@ -1,0 +1,12 @@
+{%- comment -%}
+  Adds the currency code (e.g. " CAD") after a price when the visitor pays in dollars that aren't US dollars.
+  US dollar, pound and euro prices are left as they are.
+{%- endcomment -%}
+{%- liquid
+  assign ph_sample = 100 | money
+  if cart.currency.iso_code != 'USD' and ph_sample contains '$'
+    unless ph_sample contains cart.currency.iso_code
+      echo ' ' | append: cart.currency.iso_code
+    endunless
+  endif
+-%}

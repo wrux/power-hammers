@@ -83,9 +83,9 @@
                       {%- if localization.country.iso_code == "GB" or p.price_max == 0 -%}
                         Price on enquiry
                       {%- elsif p.price_varies or p.metafields.custom.disable_buy == true -%}
-                        From {{ p.price_min | money }}
+                        From {{ p.price_min | money }}{% render "ph-currency-code" %}
                       {%- else -%}
-                        {{ p.price | money }}
+                        {{ p.price | money }}{% render "ph-currency-code" %}
                       {%- endif -%}
                     </td>
                   </tr>
