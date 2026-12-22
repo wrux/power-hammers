@@ -16,6 +16,8 @@
         "price_text": "New power hammers from [price]",
         "button_label": "See all the hammers",
         "button_link": "shopify://collections/power-hammers",
+        "reviews_text": "Rated 5.0 on Google",
+        "reviews_link": "https:\/\/maps.google.com\/maps?cid=16979333013190379737",
         "collection": "power-hammers",
         "image_alt": "Line drawing of a self-contained power hammer",
         "color_scheme": "scheme-4"

@@ -112,3 +112,7 @@
 .ph-quote figcaption b { font-size: 2rem; font-weight: 700; }
 .ph-quote figcaption a { margin-top: 10px; font-weight: 700; text-underline-offset: .15em; }
 @media (max-width: 760px) { .ph-quote__photo { flex-basis: 100%; } .ph-quote blockquote p { text-indent: 0; } }
+
+.ph-hero__reviews { margin: 18px 0 0; font-size: 16px; line-height: 1.5; }
+.ph-hero__reviews a { display: inline-block; padding: 4px 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ph-hero__reviews a:hover { text-decoration-thickness: 2px; }

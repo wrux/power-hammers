@@ -12,6 +12,9 @@
       {%- if section.settings.button_label != blank -%}
         <a class="ph__btn" href="{{ section.settings.button_link | default: section.settings.collection.url }}">{{ section.settings.button_label | escape }}</a>
       {%- endif -%}
+      {%- if section.settings.reviews_text != blank and section.settings.reviews_link != blank -%}
+        <p class="ph-hero__reviews"><a href="{{ section.settings.reviews_link }}" target="_blank" rel="noopener">{{ section.settings.reviews_text | escape }}</a></p>
+      {%- endif -%}
     </div>
     {%- if art != blank -%}
       <div class="ph-hero__art">
@@ -29,6 +32,8 @@
     { "type": "text", "id": "price_text", "label": "Price line", "default": "New power hammers from [price]", "info": "[price] becomes the lowest hammer price the visitor can see." },
     { "type": "text", "id": "button_label", "label": "Button", "default": "See all the hammers" },
     { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "reviews_text", "label": "Reviews line", "info": "Check it still matches the Google rating from time to time." },
+    { "type": "url", "id": "reviews_link", "label": "Reviews link" },
     { "type": "collection", "id": "collection", "label": "Hammers collection" },
     { "type": "image_picker", "id": "image", "label": "Drawing", "info": "Leave empty to use the collection's picture." },
     { "type": "text", "id": "image_alt", "label": "Drawing description", "default": "Line drawing of a self-contained power hammer" },
