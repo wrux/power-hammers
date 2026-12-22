@@ -1,10 +1,14 @@
 {%- if section.settings.quote != blank -%}
 {{ 'ph-home.css' | asset_url | stylesheet_tag }}
+{%- assign is_video = false -%}
+{%- if section.settings.link contains 'youtube.com/watch' -%}{%- assign is_video = true -%}{%- render 'ph-video' -%}{%- endif -%}
 <div class="ph ph-quote color-{{ section.settings.color_scheme }}">
   <div class="ph__in">
     {%- if section.settings.image != blank -%}
       <div class="ph-quote__photo">
+        {%- if is_video -%}<a class="ph-quote__play" href="{{ section.settings.link }}" aria-label="Play video: {{ section.settings.link_label | escape }}">{%- endif -%}
         {{ section.settings.image | image_url: width: 1290 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 640px, 100vw', widths: '450, 700, 1000, 1290', alt: section.settings.image_alt }}
+        {%- if is_video -%}</a>{%- endif -%}
       </div>
     {%- endif -%}
     <figure>

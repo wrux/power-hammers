@@ -211,6 +211,7 @@
                 {%- if product.description != blank -%}
                   <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                     {{ product.description }}
+                    {%- if product.description contains 'youtube.com/watch' -%}{%- render 'ph-video' -%}{%- endif -%}
                   </div>
                 {%- endif -%}
               {%- when 'sku' -%}
