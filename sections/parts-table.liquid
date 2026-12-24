@@ -60,8 +60,11 @@
   .parts__photo:focus-visible { outline: .3rem solid rgba(var(--color-foreground), .6); outline-offset: .3rem; }
   .parts__dialog { max-width: min(92vw, 80rem); padding: 1.6rem; border: 0; background: #fff; color: #000; }
   .parts__dialog::backdrop { background: rgba(0, 0, 0, .7); }
-  .parts__dialog.is-wide { max-width: min(96vw, 140rem); }
-  .parts__dialog.is-wide img { max-height: 64vh; }
+  .parts__dialog.is-wide { width: min(97vw, {% if section.settings.diagram.aspect_ratio < 1 %}110rem{% else %}190rem{% endif %}); max-width: none; max-height: 96vh; }
+  .parts__dialog.is-wide .parts__dialog-map { width: 100%; max-width: none; min-width: 90rem; }
+  .parts__dialog.is-wide .parts__dialog-map img { width: 100%; max-width: none; max-height: none; }
+  .parts__dialog.is-wide .parts__dialog-foot { position: sticky; left: 0; bottom: -1.6rem; z-index: 5; max-width: calc(97vw - 3.2rem); padding: 1rem 0; background: #fff; }
+  .parts__dialog.is-wide .parts__card { position: sticky; left: 0; bottom: 5rem; z-index: 5; max-width: calc(97vw - 3.2rem); }
   .parts__full { cursor: zoom-in; }
   .parts__dialog img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; margin: 0 auto; }
   .parts__dialog-map { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
@@ -108,8 +111,8 @@
 
   @media screen and (min-width: 990px) {
     .parts.page-width { max-width: 160rem; }
-    .parts__layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 4.8rem; align-items: start; }
-    .parts__diagram { position: sticky; top: calc(var(--header-height, 0px) + 2.4rem); margin: 0; max-width: max(64rem, calc((100vh - var(--header-height, 0px) - 15rem) * {{ section.settings.diagram.aspect_ratio | default: 1.146 }})); }
+    .parts__layout { --parts-list: clamp(36rem, 32vw, 46rem); display: grid; grid-template-columns: {% if section.settings.diagram.aspect_ratio < 1 %}minmax(0, 72rem) minmax(0, 1fr){% else %}minmax(0, 1fr) minmax(0, var(--parts-list)){% endif %}; gap: 4rem; align-items: start; }
+    .parts__diagram { position: sticky; margin: 0; {% if section.settings.diagram.aspect_ratio < 1 %}top: calc(var(--header-height, 0px) + 2.4rem); max-width: 72rem;{% else %}top: min(calc(var(--header-height, 0px) + 2.4rem), calc(100vh - 5rem - (min(100vw, 160rem) - 14rem - var(--parts-list)) / {{ section.settings.diagram.aspect_ratio | default: 1.146 }}));{% endif %} }
     .parts__back { display: none; }
   }
   @media screen and (min-width: 990px) and (hover: hover) {
@@ -125,6 +128,10 @@
 
 {%- liquid
   assign diagram = section.settings.diagram | default: product.featured_media.preview_image
+  assign quote_only = false
+  if localization.country.iso_code == "GB" and product.vendor == "Anyang ST"
+    assign quote_only = true
+  endif
   assign chosen_model = product.selected_variant.option2
   assign models = product.variants | map: 'option2' | uniq
 
@@ -309,8 +316,11 @@
                 <tr id="part-{{ number | handleize }}" data-row="{{ number | escape }}">
                   <td class="parts__num">{{ number }}</td>
                   <th scope="row"><div class="parts__name"><span>{{ name | escape }}</span>{%- render 'parts-photo', blocks: section.blocks, number: number -%}</div></th>
-                  <td class="parts__price" data-price>{% if high > low %}From {% endif %}{{ low | money }}{% render "ph-currency-code" %}</td>
+                  <td class="parts__price" data-price>{% if quote_only %}Price on enquiry{% else %}{% if high > low %}From {% endif %}{{ low | money }}{% render "ph-currency-code" %}{% endif %}</td>
                   <td class="parts__buy">
+                    {%- if quote_only -%}
+                      <div class="parts__link"><a href="/pages/contact" aria-label="Ask us, {{ name | escape }}">Ask us</a></div>
+                    {%- else -%}
                     <product-form data-hide-errors="false">
                       <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
                       <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" novalidate
@@ -323,6 +333,7 @@
                         </button>
                       </form>
                     </product-form>
+                    {%- endif -%}
                   </td>
                 </tr>
               {%- elsif bits[1] == 'r' -%}
@@ -660,7 +671,9 @@
     });
   }
 </script>
+{%- unless product.has_only_default_variant -%}
 <script type="application/ld+json">{{ product | structured_data }}</script>
+{%- endunless -%}
 
 {% schema %}
 {
