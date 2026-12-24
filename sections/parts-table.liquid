@@ -316,7 +316,7 @@
                 <tr id="part-{{ number | handleize }}" data-row="{{ number | escape }}">
                   <td class="parts__num">{{ number }}</td>
                   <th scope="row"><div class="parts__name"><span>{{ name | escape }}</span>{%- render 'parts-photo', blocks: section.blocks, number: number -%}</div></th>
-                  <td class="parts__price" data-price>{% if quote_only %}Price on enquiry{% else %}{% if high > low %}From {% endif %}{{ low | money }}{% render "ph-currency-code" %}{% endif %}</td>
+                  <td class="parts__price" data-price{% if quote_only %} data-prices{% for variant in product.variants offset: index limit: models.size %}{% if variant.option1 == first_variant.option1 %}{% for model in models %}{% if model == variant.option2 %} data-price-{{ forloop.index0 }}="{{ variant.price | money | strip_html | escape }}"{% endif %}{% endfor %}{% endif %}{% endfor %}{% endif %}>{% if high > low %}From {% endif %}{{ low | money }}{% render "ph-currency-code" %}</td>
                   <td class="parts__buy">
                     {%- if quote_only -%}
                       <div class="parts__link"><a href="/pages/contact" aria-label="Ask us, {{ name | escape }}">Ask us</a></div>
@@ -665,6 +665,10 @@
           button.querySelector('span').textContent = available ? 'Add' : 'Unavailable';
           const price = form.getAttribute('data-price-' + index);
           if (price) form.closest('tr').querySelector('[data-price]').textContent = price;
+        });
+        this.querySelectorAll("[data-prices]").forEach((cell) => {
+          const price = cell.getAttribute("data-price-" + index);
+          if (price) cell.textContent = price;
         });
         this.querySelectorAll('[data-card].is-open').forEach((card) => this.openCard(card.dataset.n, card));
       }
