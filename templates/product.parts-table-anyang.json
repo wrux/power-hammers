@@ -1,0 +1,298 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "parts-table",
+      "blocks": {
+        "part_3": {
+          "type": "extra_row",
+          "settings": {
+            "number": "3",
+            "name": "Dies",
+            "price_text": "See dies",
+            "link_text": "View dies",
+            "link": "/collections/dies",
+            "ask_list": false
+          }
+        },
+        "part_4": {
+          "type": "extra_row",
+          "settings": {
+            "number": "4",
+            "name": "Sow block",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_7": {
+          "type": "extra_row",
+          "settings": {
+            "number": "7",
+            "name": "Front stuffing box",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_18": {
+          "type": "extra_row",
+          "settings": {
+            "number": "18",
+            "name": "Foot pedal guard",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_19": {
+          "type": "extra_row",
+          "settings": {
+            "number": "19",
+            "name": "Electric motor",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_20": {
+          "type": "extra_row",
+          "settings": {
+            "number": "20",
+            "name": "VFD (variable frequency drive)",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_21": {
+          "type": "extra_row",
+          "settings": {
+            "number": "21",
+            "name": "Ram",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_22": {
+          "type": "extra_row",
+          "settings": {
+            "number": "22",
+            "name": "Pump piston",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_23": {
+          "type": "extra_row",
+          "settings": {
+            "number": "23",
+            "name": "Connecting rod",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_24": {
+          "type": "extra_row",
+          "settings": {
+            "number": "24",
+            "name": "Crankshaft",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_26": {
+          "type": "extra_row",
+          "settings": {
+            "number": "26",
+            "name": "Flywheel",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        },
+        "part_13": {
+          "type": "extra_row",
+          "settings": {
+            "number": "13",
+            "name": "Drive belts",
+            "price_text": "Standard size",
+            "link_text": "Ask us",
+            "link": "/pages/contact"
+          }
+        },
+        "part_25": {
+          "type": "extra_row",
+          "settings": {
+            "number": "25",
+            "name": "Bearings",
+            "price_text": "Standard size",
+            "link_text": "Ask us",
+            "link": "/pages/contact"
+          }
+        },
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "number": "1",
+            "image": "shopify://shop_images/Anyang-ST-rebuild-kit.jpg",
+            "caption": "Rebuild kit, part 1"
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "number": "5",
+            "image": "shopify://shop_images/Anyang-ST-ram-guide-plates.jpg",
+            "caption": "Ram guide plates, part 5"
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "number": "6",
+            "image": "shopify://shop_images/Anyang-ST-front-curved-wipers.jpg",
+            "caption": "Front curved wipers, part 6"
+          }
+        },
+        "photo_8": {
+          "type": "photo",
+          "settings": {
+            "number": "8",
+            "image": "shopify://shop_images/Anyang-ST-ram-piston-rings.jpg",
+            "caption": "Ram piston rings, part 8"
+          }
+        },
+        "photo_9": {
+          "type": "photo",
+          "settings": {
+            "number": "9",
+            "image": "shopify://shop_images/Anyang-ST-cylinder-cover-gaskets.jpg",
+            "caption": "Cylinder cover gaskets, part 9 (sold singly)"
+          }
+        },
+        "photo_10": {
+          "type": "photo",
+          "settings": {
+            "number": "10",
+            "image": "shopify://shop_images/Anyang-ST-pump-piston-rings.jpg",
+            "caption": "Pump piston rings, part 10"
+          }
+        },
+        "photo_11": {
+          "type": "photo",
+          "settings": {
+            "number": "11",
+            "image": "shopify://shop_images/Anyang-ST-connecting-rod-bushing-and-pin.jpg",
+            "caption": "Connecting rod bushing and pin, part 11"
+          }
+        },
+        "photo_12": {
+          "type": "photo",
+          "settings": {
+            "number": "12",
+            "image": "shopify://shop_images/Anyang-ST-rear-curved-wipers.jpg",
+            "caption": "Rear curved wipers, part 12"
+          }
+        },
+        "photo_15": {
+          "type": "photo",
+          "settings": {
+            "number": "15",
+            "image": "shopify://shop_images/Anyang-ST-oil-level-sight-glasses.jpg",
+            "caption": "Oil level sight glasses, part 15"
+          }
+        },
+        "part_27": {
+          "type": "extra_row",
+          "settings": {
+            "number": "27",
+            "name": "Front guide bushing (not on the diagram)",
+            "price_text": "Price on request",
+            "link_text": "Get a quote",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "part_3",
+        "part_4",
+        "part_7",
+        "part_18",
+        "part_19",
+        "part_20",
+        "part_21",
+        "part_22",
+        "part_23",
+        "part_24",
+        "part_26",
+        "part_13",
+        "part_25",
+        "photo_1",
+        "photo_5",
+        "photo_6",
+        "photo_8",
+        "photo_9",
+        "photo_10",
+        "photo_11",
+        "photo_12",
+        "photo_15",
+        "part_27"
+      ],
+      "settings": {
+        "diagram": "shopify://shop_images/Anyang-ST-parts-diagram-v2.png",
+        "intro": "<p>Spare parts for the Anyang ST 15, ST 25, ST 40, ST 55 and ST 75. Find the number on the diagram, choose your hammer, then add the part from the list below.</p>",
+        "diagram_alt": "Numbered parts diagram for Anyang ST power hammers",
+        "diagram_caption": "Tap the diagram to see it bigger.",
+        "model_label": "Which hammer do you have?",
+        "model_error": "Choose your hammer first, then add the part.",
+        "help": "<h3>Rebuild kit</h3><p>The kit has three cover gaskets, the ram and pump piston rings, the front and rear curved wipers with their springs and screws, the ram guide plates with bolts, and the connecting rod bushing and pin. It costs less than buying them one by one.</p><h3>Cover gaskets</h3><p>These are priced each. The front and rear use the same one.</p><h3>Heavy parts</h3><p>We quote heavy parts with freight to your address. Call (682) 222-9269 or email sales@powerhammers.com.</p><h3>Belts</h3><p>These are standard sizes that a local supplier can usually match faster. ST 15: two A-section, 1,900 mm. ST 25: three B-section, 1,800 mm. ST 40: four B-section, 2,350 mm. ST 55: four B-section, 2,800 mm.</p><h3>Delivery</h3><p>Delivery is added at checkout for US addresses. If your hammer is stopped, call us first and we will find the fastest way to get the part to you.</p><h3>Not sure it fits?</h3><p>Send us your model, serial number and a photo before you order. Do the same if you have an ST 81 or an Anyang FP hammer.</p>",
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "hotspots": "9:4.05:5.49:222,266;673,420\n8:4.05:23.21:220,1046;742,1251\n6:4.05:30.38:223,1353;783,1511\n7:4.05:37.30:225,1642;762,1691\n21:4.05:44.30:226,1945;825,1961\n2:4.05:50.21:225,2211;1151,2327\n3:4.05:55.86:226,2450;925,2453\n2:4.05:61.52:226,2702;1154,2760\n4:4.05:67.17:225,2937;832,2875\n9:95.95:5.49:3431,251;2235,420\n10:95.95:11.39:3430,505;2179,586\n22:95.95:17.30:3430,753;2150,655\n11:95.95:23.21:3430,1012;1998,903\n12:95.95:29.11:3430,1276;2076,1269\n23:95.95:37.55:3431,1657;1917,1868\n13:95.95:48.10:3444,2153;3189,2331\n26:95.95:56.96:3430,2494;3112,2479\n25:51.62:96.62:1889,4159;1918,2953\n25:69.03:96.62:2501,4162;2214,3215\n24:74.29:96.62:2705,4160;2553,3101",
+        "quick_label": "Most ordered:",
+        "quick_parts": "1, 3:Dies, 2:Die keys, 8, 9",
+        "diagram_caption_desktop": "Hover over a number to see the part, click it to buy.",
+        "ask_heading": "Major parts – ask us",
+        "ask_intro": "<p>We quote these with freight to your address. Bearings and belts are standard sizes that a local supplier can usually match faster.</p>",
+        "full_size_text": "See it bigger",
+        "spot_size": "4.2"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h1",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-2",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_rating": false,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products"
+  ]
+}

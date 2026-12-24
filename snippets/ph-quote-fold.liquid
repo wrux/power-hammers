@@ -1,0 +1,20 @@
+{%- comment -%}
+  Shows the quote form behind a "Request a quote" button on products that can be bought online,
+  so the description is not pushed down the page. Where a product is quote only, the form stays open.
+  can_buy: true when the page shows Add to cart.
+{%- endcomment -%}
+{%- if can_buy -%}
+  <details class="ph-quote-fold">
+    <summary class="button button--secondary button--full-width">Request a quote</summary>
+    {% render 'request-invoice', product: product %}
+  </details>
+  <style>
+    .ph-quote-fold { margin: 0 0 2.5rem; }
+    .ph-quote-fold > summary { list-style: none; cursor: pointer; }
+    .ph-quote-fold > summary::-webkit-details-marker { display: none; }
+    .ph-quote-fold > summary:focus-visible { outline: 0.2rem solid currentColor; outline-offset: 0.3rem; }
+    .ph-quote-fold #hubspot-request-invoice-form > h2 { display: none; }
+  </style>
+{%- else -%}
+  {% render 'request-invoice', product: product %}
+{%- endif -%}

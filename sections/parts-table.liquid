@@ -15,6 +15,7 @@
   .parts__model { border: 0; margin: 3.2rem 0 2.4rem; padding: 0; }
   .parts__model legend { padding: 0; margin-bottom: 1rem; font-size: 1.8rem; color: rgb(var(--color-foreground)); }
   .parts__model-options { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .parts .parts__gap { display: block; height: 3.2rem; }
   .parts__model input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .parts__model label { display: inline-flex; align-items: center; min-height: 4.8rem; padding: 0 2.8rem; border: .1rem solid rgba(var(--color-foreground), .55); cursor: pointer; font-size: 1.6rem; }
   .parts__model input:checked + label { background: rgb(var(--color-foreground)); color: rgb(var(--color-background)); border-color: rgb(var(--color-foreground)); }
@@ -25,7 +26,7 @@
   .parts__map { position: relative; border: .1rem solid rgba(var(--color-foreground), .15); background: #fff; }
   .parts__full { display: block; }
   .parts__map img { display: block; width: 100%; height: auto; }
-  .parts__spot { display: none; position: absolute; z-index: 2; width: 3.2%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; }
+  .parts__spot { display: none; position: absolute; z-index: 2; width: var(--parts-spot, 3.2%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; }
   .parts__spot:hover, .parts__spot.is-on, .parts__spot:focus-visible { background: rgba(0, 0, 0, .18); box-shadow: 0 0 0 .3rem #000; outline: 0; }
   .parts__diagram figcaption { margin-top: .8rem; font-size: 1.4rem; }
   .parts__diagram figcaption a { color: rgb(var(--color-foreground)); text-underline-offset: .3rem; }
@@ -64,10 +65,10 @@
   .parts__full { cursor: zoom-in; }
   .parts__dialog img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; margin: 0 auto; }
   .parts__dialog-map { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
-  .parts__dialog .parts__spot { display: block; width: 3.2%; }
+  .parts__dialog .parts__spot { display: block; width: var(--parts-spot, 3.2%); }
   .parts__spot.is-picked { background: rgba(0, 0, 0, .18); box-shadow: 0 0 0 .3rem #000; }
   .parts__leaders g.is-picked { opacity: 1; }
-  .parts__tip { position: absolute; z-index: 3; pointer-events: none; max-width: 32rem; padding: .6rem 1rem; background: #000; color: #fff; font-size: 1.4rem; line-height: 1.35; white-space: nowrap; }
+  .parts__tip { position: absolute; z-index: 3; pointer-events: none; max-width: 32rem; padding: .6rem 1rem; background: #000; color: #fff; font-size: 1.4rem; line-height: 1.35; width: max-content; }
   .parts__tip strong { font-weight: 700; }
   .parts__card { display: none; margin-top: 1.2rem; padding: 1rem 1.4rem 1.2rem; border: .1rem solid rgba(var(--color-foreground), .3); background: rgb(var(--color-background)); color: rgb(var(--color-foreground)); text-align: left; }
   .parts__card.is-open { display: block; }
@@ -108,7 +109,7 @@
   @media screen and (min-width: 990px) {
     .parts.page-width { max-width: 160rem; }
     .parts__layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 4.8rem; align-items: start; }
-    .parts__diagram { position: sticky; top: calc(var(--header-height, 0px) + 2.4rem); margin: 0; max-width: max(64rem, calc((100vh - var(--header-height, 0px) - 15rem) * 1.146)); }
+    .parts__diagram { position: sticky; top: calc(var(--header-height, 0px) + 2.4rem); margin: 0; max-width: max(64rem, calc((100vh - var(--header-height, 0px) - 15rem) * {{ section.settings.diagram.aspect_ratio | default: 1.146 }})); }
     .parts__back { display: none; }
   }
   @media screen and (min-width: 990px) and (hover: hover) {
@@ -127,14 +128,25 @@
   assign chosen_model = product.selected_variant.option2
   assign models = product.variants | map: 'option2' | uniq
 
+  if product.has_only_default_variant
+    assign models = '' | split: ','
+  endif
+
   assign keys = ''
+  assign priced = '~'
   assign ask_keys = ''
   assign previous = ''
   for variant in product.variants
+    if product.has_only_default_variant
+      break
+    endif
     if variant.option1 != previous
       assign previous = variant.option1
       assign number = variant.option1 | split: ' - ' | first | strip
-      assign padded = number | prepend: '000' | slice: -3, 3
+      assign priced = priced | append: number | append: '~'
+      assign letter = number | remove: 'A' | remove: 'B'
+      assign suffix = number | remove_first: letter
+      assign padded = letter | prepend: '000' | slice: -3, 3 | append: suffix | append: '!'
       assign keys = keys | append: padded | append: '|v|' | append: forloop.index0 | append: ','
     endif
   endfor
@@ -142,11 +154,27 @@
     if block.type != 'extra_row'
       continue
     endif
-    assign padded = block.settings.number | prepend: '000' | slice: -3, 3
+    assign padded = block.settings.number | prepend: '000' | slice: -3, 3 | append: '!'
     if block.settings.ask_list
       assign ask_keys = ask_keys | append: padded | append: '|x|' | append: forloop.index0 | append: ','
     else
       assign keys = keys | append: padded | append: '|x|' | append: forloop.index0 | append: ','
+    endif
+  endfor
+  assign asked = section.settings.request_parts | newline_to_br | strip_newlines | split: '<br />'
+  for line in asked
+    assign number = line | split: ' - ' | first | remove: '*' | strip
+    assign mark = number | prepend: '~' | append: '~'
+    if number == blank or priced contains mark
+      continue
+    endif
+    assign letter = number | remove: 'A' | remove: 'B'
+    assign suffix = number | remove_first: letter
+    assign padded = letter | prepend: '000' | slice: -3, 3 | append: suffix | append: '!'
+    if line contains '*'
+      assign ask_keys = ask_keys | append: padded | append: '|r|' | append: forloop.index0 | append: ','
+    else
+      assign keys = keys | append: padded | append: '|r|' | append: forloop.index0 | append: ','
     endif
   endfor
   assign keys = keys | split: ',' | sort
@@ -156,7 +184,7 @@
 -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <parts-table class="parts page-width" id="PartsTable-{{ section.id }}" style="display:block" data-model-label="{{ section.settings.model_label | escape }}" data-list-text="{{ section.settings.card_list_text | escape }}">
+  <parts-table class="parts page-width" id="PartsTable-{{ section.id }}" style="display:block; --parts-spot: {{ section.settings.spot_size | default: 3.2 }}%" data-model-label="{{ section.settings.model_label | escape }}" data-list-text="{{ section.settings.card_list_text | escape }}">
     <div class="parts__intro">
       <p class="caption-with-letter-spacing">{{ product.vendor }}</p>
       <h1>{{ product.title | escape }}</h1>
@@ -192,6 +220,7 @@
       {%- endif -%}
     </div>
 
+    {%- if models.size > 0 -%}
     <fieldset class="parts__model">
       <legend>{{ section.settings.model_label | escape }}</legend>
       <div class="parts__model-options">
@@ -204,6 +233,9 @@
       </div>
       <p class="parts__model-error" role="alert" data-model-error hidden>{{ section.settings.model_error | escape }}</p>
     </fieldset>
+    {%- else -%}
+    <div class="parts__gap"></div>
+    {%- endif -%}
 
     <div class="parts__layout">
       {%- if diagram != blank -%}
@@ -293,6 +325,8 @@
                     </product-form>
                   </td>
                 </tr>
+              {%- elsif bits[1] == 'r' -%}
+                {%- render 'parts-request-row', line: asked[index], blocks: section.blocks -%}
               {%- else -%}
                 {%- assign row = section.blocks[index] -%}
                 {%- render 'parts-extra-row', row: row, blocks: section.blocks -%}
@@ -325,7 +359,11 @@
                     assign index = bits[2] | plus: 0
                     assign row = section.blocks[index]
                   -%}
-                  {%- render 'parts-extra-row', row: row, blocks: section.blocks -%}
+                  {%- if bits[1] == 'r' -%}
+                    {%- render 'parts-request-row', line: asked[index], blocks: section.blocks -%}
+                  {%- else -%}
+                    {%- render 'parts-extra-row', row: row, blocks: section.blocks -%}
+                  {%- endif -%}
                 {%- endfor -%}
               </tbody>
             </table>
@@ -637,6 +675,8 @@
     { "type": "image_picker", "id": "diagram", "label": "Diagram", "info": "Leave empty to use the product's first image." },
     { "type": "text", "id": "diagram_alt", "label": "Diagram description", "default": "Numbered parts diagram" },
     { "type": "textarea", "id": "hotspots", "label": "Clickable numbers", "info": "One entry per circled number: number:left%:top%, measured on this diagram. Re-measure if the diagram changes." },
+    { "type": "text", "id": "spot_size", "label": "Size of the clickable numbers", "info": "Width of a circled number as a percentage of the diagram width.", "default": "3.2" },
+    { "type": "textarea", "id": "request_parts", "label": "Parts without prices", "info": "One per line: 8 - Upper die key. Start the line with * to show it in the ask-us list. Optional extras: 8 - Upper die key | price text | link text | link. A line disappears by itself once the product has a price for that number." },
     { "type": "text", "id": "diagram_caption", "label": "Diagram caption (phone)", "default": "Tap the diagram to see it bigger." },
     { "type": "text", "id": "diagram_caption_desktop", "label": "Diagram caption (computer)", "default": "Click a number to find the part." },
     { "type": "text", "id": "full_size_text", "label": "Full size link text", "default": "Open the diagram full size" },

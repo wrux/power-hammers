@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "parts-table",
+      "settings": {
+        "intro": "<p>Genuine Say-Mak spare parts for the SPH 50, SPH 60 and SPH 75. Find the number on the diagram, then ask for the part from the list below. Tell us your hammer model and serial number and we'll come back with a price.</p>",
+        "quick_label": "Wear parts:",
+        "quick_parts": "7:Dies, 8:Die keys, 53:Ram piston rings, 24A:Wrist pin bushing",
+        "diagram": "shopify://shop_images/Say-Mak-SPH-parts-diagram-v2.png",
+        "diagram_alt": "Numbered parts diagram for Say-Mak SPH power hammers",
+        "hotspots": "63:33.49:4.31:1518,163;2186,612\n64:36.51:4.31:1653,161;2234,512\n16:40.15:4.31:1808,167;2482,726\n17:45.69:4.31:2049,171;2574,695\n22:50.14:4.31:2237,177;2550,655\n23:54.22:4.31:2414,179;2604,500\n49:57.43:4.31:2553,180;2948,942\n29:60.31:4.31:2675,182;2896,745\n30:63.22:4.31:2796,185;2938,786\n48:65.92:4.31:2908,186;2943,582\n50:68.64:4.31:3024,186;3030,597\n31:72.68:4.31:3186,184;3000,814\n33:76.63:4.31:3354,182;2959,1092\n35:80.15:4.31:3505,180;3245,650\n47:83.54:4.31:3651,178;3512,402\n6:86.97:4.31:3798,175;3511,548\n51:91.87:4.31:4007,168;3313,783\n18:31.97:7.78:1455,265;2500,781\n54:31.97:11.63:1456,383;2476,821\n14:31.97:15.49:1456,501;2450,898\n24:31.97:19.34:1458,617;2601,960\n24A:31.97:23.20:1459,733;2584,975\n43:31.97:27.06:1459,853;2387,1045\n60:31.97:30.91:1460,969;2513,1107\n15:31.97:34.77:1459,1090;2508,1255\n19:31.97:38.43:1459,1205;2606,1400\n20:31.97:42.10:1459,1322;2592,1585\n21:31.97:45.76:1459,1435;2592,1676\n56:31.97:49.42:1459,1545;2563,1702\n57:31.97:56.56:1460,1759;2142,1740\n44A:31.97:60.60:1460,1889;1625,1900\n3:95.55:9.00:4165,309;3547,731\n1:95.55:13.01:4166,436;3668,800\n53:95.55:18.25:4162,593;3630,882\n32:95.55:23.62:4158,751;3016,1117\n61:95.55:27.25:4159,864;2963,1256\n4:95.55:34.32:4156,1071;3564,1105\n2:95.55:40.04:4156,1244;3668,1228\n5:95.55:45.24:4159,1390;3614,1190\n8:95.55:50.03:4157,1545;3480,1380\n7:95.55:55.66:4160,1712;3550,1455\n7:95.55:55.66:4156,1729;3546,1700\n9:95.55:63.46:4158,1962;3479,1781\n13:95.55:73.33:4166,2251;3600,1838\n62:95.55:77.73:4156,2412;3739,2354\n42:24.41:4.18:1053,177;875,559\n34:3.38:27.96:199,885;970,1125\n41:3.38:38.05:197,1204;903,1490\n28:3.38:43.70:196,1382;1042,1766\n27:3.38:48.81:199,1535;965,1775\n38:3.38:53.73:199,1685;1100,1925\n39:7.99:95.02:363,2906;480,2378\n44:13.96:95.02:634,2908;934,2120\n40:19.46:95.02:874,2908;1152,2120\n46:31.11:95.02:1391,2909;1700,2202\n45:36.33:95.02:1617,2908;1922,2036\n25:41.71:95.02:1860,2910;2354,1903\n26:46.96:95.02:2090,2910;2592,1818\n36:56.95:95.02:2514,2905;2580,2302\n55:65.08:95.02:2855,2906;2636,1847\n11:71.30:95.02:3147,2905;3222,2354\n10:77.86:95.02:3435,2905;3485,2467\n12:83.31:95.02:3663,2905;3602,2392\n37:87.22:95.02:3823,2908;3739,2688",
+        "spot_size": "2.4",
+        "request_parts": "*1 - Ram cylinder\n*2 - Ram guide collar assembly\n*3 - Ram cylinder head\n*4 - Ram\n5 - Ram guide plate (bronze)\n6 - Top cover mounting stud (front)\n7 - Dies (set of 2)\n8 - Upper die key\n9 - Lower die key\n*10 - Anvil\n11 - Anvil connecting bolts (set of 3)\n12 - Anvil connecting springs (set of 3)\n*13 - Bolster assembly (sow block)\n*14 - Rear cylinder\n*15 - Piston guide\n*16 - Rear cylinder head\n17 - Rear cylinder breather valve\n*18 - Piston\n*19 - Connecting rod\n*20 - Connecting rod end\n*21 - Crank pin\n*22 - Intake and exhaust manifold\n23 - Top cover mounting stud (rear)\n24 - Wrist pin\n24A - Wrist pin bushing (bronze)\n*25 - Flywheel\n*26 - Flywheel shaft\n*27 - Flywheel shaft bearing assembly\n28 - Flywheel shaft grease cover\n*29 - Upper valve body\n*30 - Upper valve core\n31 - Upper valve lever\n*32 - Lower valve body\n*33 - Lower valve core\n34 - Lower valve handle assembly\n35 - Pressure relief adjustment valve assembly\n36 - Treadle hinge (set of 2)\n*37 - Treadle\n38 - Treadle return spring assembly\n*39 - Treadle shaft\n40 - Treadle chain and turnbuckle assembly\n*41 - Housing\n*42 - Top cover\n43 - Oiler assembly\n*44 - Side cover\n*44A - Rear cover\n*45 - Geared pulley\n46 - Motor base bars (set of 2)\n47 - Top cover mounting bolts (set of 2)\n48 - \"T\" pipe fitting\n49 - \"S\" pipe fitting\n50 - Elbow pipe fitting\n51 - Brass pipe unions (set of 3)\n53 - Piston rings for ram (set of 2)\n54 - Piston rings for upper rear piston\n55 - Flywheel shaft spacers (set)\n56 - Crank pin bearing\n57 - Geared belt\n58 - Treadle guard (not on the diagram)\n60 - Piston ring for lower rear piston (SPH 50)\n61 - Upper treadle linkage assembly\n62 - Anvil bolts safety cover\n63 - Intake muffler\n64 - Exhaust muffler",
+        "diagram_caption": "Tap the diagram to see it bigger.",
+        "diagram_caption_desktop": "Hover over a number to see the part, click it to ask for a price.",
+        "full_size_text": "See it bigger",
+        "back_text": "Back to diagram",
+        "card_list_text": "See it in the list",
+        "dialog_caption": "Tap or click a number to see the part.",
+        "model_label": "Which hammer do you have?",
+        "model_error": "Choose your hammer first, then add the part.",
+        "ask_heading": "Major parts – ask us",
+        "ask_intro": "<p>We quote these with freight to your address.</p>",
+        "help": "<h3>Heavy parts</h3><p>We quote heavy parts with freight to your address. Call (682) 222-9269 or email sales@powerhammers.com.</p><h3>Belts and bearings</h3><p>A local supplier can often match these faster. Ask us if you can't find one.</p><h3>Not sure it fits?</h3><p>Older hammers can differ. Send us your model, serial number and a photo before you order.</p>",
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h1",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-2",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_rating": false,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products"
+  ]
+}

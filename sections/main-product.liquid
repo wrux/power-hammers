@@ -541,7 +541,12 @@
                 -%}
                   {% endif %}
 
-              {% unless template.suffix == 'parts' %}{% render 'request-invoice' %}{% endunless %}
+              {% unless template.suffix == 'parts' %}{%- liquid
+                assign ph_can_buy = false
+                if product.metafields.custom.disable_buy != true and enquiry_only != true and product.available
+                  assign ph_can_buy = true
+                endif
+              -%}{% render 'ph-quote-fold', product: product, can_buy: ph_can_buy %}{% endunless %}
 
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}

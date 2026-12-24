@@ -1,0 +1,16 @@
+{%- comment -%} One line from the "Parts without prices" list. Needs: line, blocks. Line reads "8 - Upper die key | price text | link text | link"; the last three are optional. {%- endcomment -%}
+{%- liquid
+  assign bits = line | remove: '*' | split: '|'
+  assign number = bits[0] | split: ' - ' | first | strip
+  assign prefix = number | append: ' - '
+  assign name = bits[0] | strip | remove_first: prefix
+  assign price_text = bits[1] | default: 'Price on request' | strip
+  assign link_text = bits[2] | default: 'Get a quote' | strip
+  assign link = bits[3] | default: '/pages/contact' | strip
+-%}
+<tr id="part-{{ number | handleize }}" data-row="{{ number | escape }}">
+  <td class="parts__num">{{ number | escape }}</td>
+  <th scope="row"><div class="parts__name"><span>{{ name | escape }}</span>{%- render 'parts-photo', blocks: blocks, number: number -%}</div></th>
+  <td class="parts__price">{{ price_text | escape }}</td>
+  <td class="parts__buy"><div class="parts__link"><a href="{{ link | escape }}" aria-label="{{ link_text | escape }}, {{ name | escape }}">{{ link_text | escape }}</a></div></td>
+</tr>
