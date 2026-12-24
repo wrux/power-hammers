@@ -129,7 +129,7 @@
 {%- liquid
   assign diagram = section.settings.diagram | default: product.featured_media.preview_image
   assign quote_only = false
-  if localization.country.iso_code == "GB" and product.vendor == "Anyang ST"
+  if localization.country.iso_code != "US"
     assign quote_only = true
   endif
   assign chosen_model = product.selected_variant.option2
